@@ -1,0 +1,123 @@
+{
+  "title": "Elige el mundo visual de ExpoKit",
+  "question": "La tirada asignó «Horario escolar». Quédate con él, elige una alternativa o vuelve a tirar.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Horario escolar",
+      "kicker": "THE ROLL",
+      "lineage": "El horario de clases pegado en la tapa del cuaderno: una cuadrícula con un color por materia",
+      "thesis": "Elegir la exposición es tan fácil como señalar la materia en tu horario.",
+      "palette": ["#F4F6FA", "#1B2340", "#C8372D", "#2F55D4", "#2F855A", "#F2B705"],
+      "materials": ["papel cuadriculado con líneas celestes", "bloques de color plano por materia", "cinta adhesiva en las esquinas"],
+      "viewport": "Un horario a todo lo ancho con cada tema como bloque de color. Al elegir uno, la diapositiva real aparece grande junto a una franja con estilo, diseño y descarga.",
+      "risk": "Si los bloques son tímidos, la cuadrícula se lee como una hoja de cálculo.",
+      "raised": [
+        { "from": "challenger-specimen", "raise": "Un control lo cambia todo: al elegir estilo o diseño, se redibujan en vivo todos los bloques y la vista previa." },
+        { "from": "challenger-ticket", "raise": "Cada paso hecho queda sellado (tema, estilo, diseño, datos), así ella siempre ve lo que falta antes de descargar." },
+        { "from": "challenger-folio", "raise": "Las variantes se comparan a la misma escala, en una franja fija, nunca en tamaños sueltos." },
+        { "from": "challenger-map", "raise": "Color plano sin degradados; los controles son cápsulas de color sólido con un estado activo inconfundible." }
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "Carátula escolar",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "La carátula que cada estudiante arma para su trabajo: título grande, nombre, curso y colegio",
+      "thesis": "El formulario es la carátula de tu trabajo: lo llenas y ya es tu exposición.",
+      "palette": ["#FFFFFF", "#14213D", "#E63946", "#2A9D8F", "#FFB703"],
+      "materials": ["hoja bond con margen", "rotulado a plumón grueso", "stickers pegados al borde"],
+      "viewport": "Una carátula gigante en el centro que se rotula mientras escribes, rodeada de stickers del tema y con el botón de descarga al pie.",
+      "risk": "Muy cercana a lo esperable para «escolar» y el rotulado puede competir con la vista previa real."
+    },
+    {
+      "id": "challenger-catalog",
+      "label": "Catálogo de personajes",
+      "verdict": "competitive",
+      "lineage": "Catálogos de goods de personajes: mascotas redondas en una cuadrícula pastel con placa de nombre",
+      "thesis": "Cada tema es un personaje-sticker con nombre, apodo y una nota de personalidad.",
+      "palette": ["#FFF4F6", "#3A3042", "#F7A8B8", "#9ED8DB", "#FFE38A"],
+      "materials": ["borde blanco troquelado", "rellenos planos", "cinta de color por personaje"],
+      "viewport": "Una plantilla de personajes ordenada: el sticker de cada tema a gran tamaño con su placa; al elegir uno, rebota y abre su plantilla.",
+      "case": "Funde bien con los stickers y gana en identificación con el público; pierde en claridad, porque los personajes tapan el paso a paso.",
+      "risk": "Puede sentirse infantil para una estudiante de 15 o 16 años."
+    },
+    {
+      "id": "challenger-specimen",
+      "label": "Espécimen tipográfico interactivo",
+      "verdict": "declined",
+      "lineage": "Especímenes de fuentes variables con controles deslizantes",
+      "thesis": "Un control deslizante transforma toda la cuadrícula en vivo.",
+      "palette": ["#FAFAFA", "#111111", "#FF4D00"],
+      "materials": ["papel blanco", "tinta negra"],
+      "viewport": "Una letra gigante y una cuadrícula que responde al control.",
+      "case": "No conecta con una estudiante ni explica la tarea.",
+      "kept": "Un solo control redibuja todo en vivo.",
+      "risk": "Tipografía por encima del contenido escolar."
+    },
+    {
+      "id": "challenger-ticket",
+      "label": "Billetera de pasajes",
+      "verdict": "declined",
+      "lineage": "Cuponeras de aerolínea con sellos de validado y anulado",
+      "thesis": "El flujo como cuponera: cada etapa se sella al completarse.",
+      "palette": ["#FFFFFF", "#1C2C5B", "#D62828", "#6A4C93"],
+      "materials": ["papel de cupón", "sello rojo"],
+      "viewport": "Cupones en secuencia con estados sellados.",
+      "case": "Claro en los pasos, pero ajeno al mundo escolar.",
+      "kept": "Cada paso completado se sella y queda visible.",
+      "risk": "Disfraz de viaje sin relación con el producto."
+    },
+    {
+      "id": "challenger-folio",
+      "label": "Folio botánico",
+      "verdict": "declined",
+      "lineage": "Láminas botánicas a escala fija",
+      "thesis": "Comparar estados a la misma escala y sobre la misma línea base.",
+      "palette": ["#F3EFE3", "#2F4A2A", "#B3261E"],
+      "materials": ["lámina", "línea sepia"],
+      "viewport": "Cinco láminas alineadas.",
+      "case": "Pierde en ambos ejes para este público.",
+      "kept": "Comparar variantes a escala idéntica.",
+      "risk": "Solemne y ajeno."
+    },
+    {
+      "id": "challenger-map",
+      "label": "Mapa de zoológico",
+      "verdict": "declined",
+      "lineage": "Mapas-guía de parques con áreas de color plano",
+      "thesis": "Cada área es una mancha de color y la costa hace de divisor.",
+      "palette": ["#F5F1E4", "#8ED462", "#FF705D", "#2BA0FF"],
+      "materials": ["color plano", "cápsulas de control"],
+      "viewport": "Un lóbulo de color domina la pantalla.",
+      "case": "Divertido, pero la metáfora de mapa confunde la tarea.",
+      "kept": "Color plano y controles en cápsula con estado claro.",
+      "risk": "Desorienta en una herramienta de pasos."
+    },
+    {
+      "id": "challenger-bitmap",
+      "label": "Espécimen bitmap",
+      "verdict": "declined",
+      "lineage": "Especímenes de tipografías pixeladas de Emigre",
+      "thesis": "La baja resolución como estética.",
+      "palette": ["#FFFFFF", "#000000", "#00A6FF"],
+      "materials": ["tramado", "píxel"],
+      "viewport": "Titular pixelado sobre columnas densas.",
+      "case": "Sin relación con la exposición escolar.",
+      "kept": "Jerarquía por contraste de escala.",
+      "risk": "Ilegible para el público."
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "canonCard": {
+    "label": "Galería de plantillas estándar",
+    "thesis": "Lo que hace la categoría: una galería blanca de miniaturas con filtros y un botón morado.",
+    "palette": ["#FFFFFF", "#1F2937", "#7C3AED"],
+    "materials": ["cuadrícula limpia", "miniaturas"],
+    "viewport": "Buscador, filtros a la izquierda y una cuadrícula de plantillas.",
+    "risk": "Indistinguible de Canva o Slidesgo."
+  },
+  "steer": true
+}

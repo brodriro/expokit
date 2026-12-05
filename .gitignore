@@ -4,3 +4,8 @@ node_modules/
 *.pptx
 Thumbs.db
 .DS_Store
+
+# Impeccable: estado de trabajo y capturas de revisión
+.impeccable/build/
+.impeccable/questions/
+.impeccable/review/
