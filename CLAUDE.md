@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Qué es
 
-**ExpoKit** es un kit de plantillas de exposición para estudiantes de secundaria. Todo el texto visible está en español. Tiene 10 temas (asignaturas): historia, economia, biologia, sociales, literatura, religion, negocios, matematicas, ciencias y tecnologia. Cada uno se puede usar en 3 estilos: `divertido`, `colorido` y `profesional`. Además existe el tema `stickers`, la «Biblioteca de stickers».
+**ExpoKit** es un kit de plantillas de exposición para estudiantes de secundaria. Todo el texto visible está en español. Tiene 12 temas (asignaturas): historia, economia, biologia, sociales, literatura, religion, negocios, matematicas, ciencias, tecnologia, politica e ingles. Cada uno se puede usar en 3 estilos (`divertido`, `colorido`, `profesional`: decoración, color y cantidad de stickers) combinados con 3 diseños (`a` Clásico, `b` Banda lateral, `c` Tarjeta: la distribución de cada diapositiva), es decir 9 variantes por tema. Además existe el tema `stickers`, la «Biblioteca de stickers».
 
 El proyecto tiene dos entregables, y los dos se publican como Claude Artifacts:
 
 - **Web** (`web/`): artifact `349e207f-3672-4700-a2ae-fb18da5b9ebb`, URL https://claude.ai/artifact/7VrScHStQJhf3Kpt2Tai6n.
-  - Permite elegir tema y estilo, ver la vista previa, personalizar los textos y descargar un `.pptx`.
+  - Permite elegir tema, estilo y diseño, ver la vista previa, personalizar los textos y descargar un `.pptx`.
   - Se publican solo `index.html`, `kit.js` y `app.js`, y el artifact declara la capacidad `downloads`.
 - **Deck de vista previa** (`deck/project/`): artifact tipo Slides `cdde255f-2909-47cc-82ba-556999b291c5`.
   - Lo genera el script, nunca se edita a mano.
@@ -28,9 +28,9 @@ node tools/build-deck.cjs https://claude.ai/artifact/7VrScHStQJhf3Kpt2Tai6n   # 
 
 Para comprobar el trabajo con el servidor local en marcha:
 
-- `http://localhost:5178/_test.html?t=<id-tema>&s=<estilo>` muestra en una cuadrícula todas las diapositivas de un tema.
+- `http://localhost:5178/_test.html?t=<id-tema>&s=<estilo>&d=<a|b|c>` muestra en una cuadrícula todas las diapositivas de un tema.
 - `t=covers` muestra las portadas de todos los temas.
-- `index.html#<tema>-<estilo>` abre la web con ese tema y estilo ya elegidos.
+- `index.html#<tema>-<estilo>-<diseño>` abre la web con esa combinación ya elegida.
 
 ## Arquitectura
 
@@ -43,13 +43,13 @@ Para comprobar el trabajo con el servidor local en marcha:
 - **Temas:**
   - Cada entrada de `THEMES` tiene colores (`c`), una paleta de 4 colores (`pal`), fuentes, layout, stickers (`st`) y textos de ejemplo (`sample`).
   - Los stickers de cada tema se completan con las listas `EXTRA` y `EXTRA2`.
-  - `SUBJECTS` son los 10 temas de asignatura. El tema `stickers` tiene `kind: 'pack'` y arma sus hojas a partir de los `st` de `SUBJECTS`.
-- **Fondos:** `bgSVG(th, variante, uid, estilo)` crea el fondo de cada diapositiva a partir de `MOTIF` (uno por tema). `overlay()` añade el confeti y las franjas según el estilo.
-- **`build(th, info, style)`** devuelve una lista de diapositivas. Cada una tiene un `bg` y una lista de elementos con coordenadas en px de un lienzo de 1920×1080. Los tipos de elemento son:
+  - `SUBJECTS` son los 12 temas de asignatura. El tema `stickers` tiene `kind: 'pack'` y arma sus hojas a partir de los `st` de `SUBJECTS`.
+- **Fondos:** `bgSVG(th, variante, uid, estilo, diseño)` crea el fondo de cada diapositiva a partir de `MOTIF` (uno por tema). `overlay()` añade el confeti y las franjas según el estilo. El diseño `b` pinta la franja con `pal[0]` (contenido de x=600 a 1820); el `c` usa el fondo de portada del tema con un panel claro encima (contenido de x=160 a 1760, y=80 a 1000).
+- **`build(th, info, style, design)`** devuelve una lista de diapositivas. Cada una tiene un `bg` y una lista de elementos con coordenadas en px de un lienzo de 1920×1080. Los tipos de elemento son:
   - `text`: lleva `face`, `size`, `bold`, `align` y, opcionalmente, `bullets`.
   - `rect` y `ellipse`.
   - `sticker`: lleva `name`, `s` y `rot`.
-  - Los temas normales dan 10 diapositivas (`SLIDE_NAMES`); las dos últimas son hojas de stickers (los primeros 11 más `chispa`, y luego el resto). El pack da 21: una portada y dos hojas por asignatura.
+  - Los temas normales dan 9 diapositivas (`SLIDE_NAMES`); la última es la hoja con todos los stickers del tema más `chispa`. El pack da 13: una portada y una hoja por asignatura. Su portada coloca el primer sticker de cada asignatura en listas fijas de posiciones (una por diseño): si se añade una asignatura, hay que añadir un hueco en cada lista.
 - **Vista previa HTML:** `slideInner()` y `elHTML()` convierten ese modelo en HTML. Lo usan la web, `_test.html` y el deck.
 
 **`web/app.js`** contiene la interfaz y la exportación:
@@ -64,7 +64,7 @@ Para comprobar el trabajo con el servidor local en marcha:
 
 **`tools/build-deck.cjs`** importa `kit.js` y escribe el deck:
 
-- Las diapositivas son la portada, cómo usar, estilos, una portada por cada tema (`t-<id>`, con el estilo rotando), estructura y cierre.
+- Las diapositivas son la portada, cómo usar, estilos, una portada por cada tema (`t-<id>`, rotando estilo y diseño), estructura y cierre.
 - Cualquier cambio en `kit.js` exige volver a ejecutarlo y republicar los dos artifacts.
 
 `web/_test.html` y `web/_vendor/` (una copia local de pptxgen para pruebas) **no se publican**.
@@ -78,6 +78,6 @@ Para comprobar el trabajo con el servidor local en marcha:
 - **CSP del artifact:** los scripts solo pueden venir de CDNs permitidos.
 - **Stickers nuevos:** tienen que aparecer también en la «Biblioteca de stickers».
   - Si se añaden a los `st`/EXTRA de un tema, entran solos. Si no son de ningún tema, hay que añadirlos a mano a una hoja de la biblioteca.
-  - Cada hoja usa `stickerSheet`, una cuadrícula de 6×2 con 12 huecos. Hoy hay 21 stickers por tema (211 en total): la primera hoja lleva 11 + `chispa` y la segunda 10. Si se añaden más de 2 por tema, hace falta una tercera hoja.
+  - Cada tema tiene una sola hoja (`stickerSheet`) con 24 huecos: 8×3 en los diseños Clásico y Tarjeta, 6×4 en Banda lateral. Hoy hay 21 stickers por tema más `chispa` (253 en total), así que quedan 2 huecos libres. Si un tema pasa de 23 stickers, hay que reducir el tamaño de la cuadrícula o añadir otra hoja.
   - Hay que actualizar los recuentos que aparecen en los textos de la web y del deck.
 - **Verificación del .pptx:** se puede comprobar en PowerPoint real exportando las diapositivas a PNG con COM desde PowerShell. Lo que escribe la vista previa HTML no siempre coincide con el pptx (rotaciones, saltos de línea), así que revísalos los dos.

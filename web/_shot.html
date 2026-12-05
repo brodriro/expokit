@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#F6F8FC;font-family:Arial,sans-serif;color:#1B2340;padding:28px}
+.g{display:grid;gap:16px}.f{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px rgba(27,35,64,.1),0 6px 16px rgba(27,35,64,.14)}
+.f>div{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+small{display:block;margin-top:6px;font-size:14px;color:#4A5578}
+</style></head>
+<body><div class="g" id="g"></div>
+<script src="kit.js"></script>
+<script>
+const q = new URLSearchParams(location.search), mode = q.get('m');
+const g = document.getElementById('g');
+let items = [];
+if (mode === 'variantes') {
+  g.style.gridTemplateColumns = 'repeat(3,1fr)';
+  const th = KIT.THEMES.find(t => t.id === (q.get('t') || 'biologia'));
+  ['a', 'b', 'c'].forEach(d => ['divertido', 'colorido', 'profesional'].forEach(s => items.push([th, KIT.build(th, {}, s, d)[q.get('i') ? +q.get('i') : 0], s, d, KIT.DESIGNS.find(x => x.id === d).name + ' · ' + s])));
+} else if (mode === 'temas') {
+  g.style.gridTemplateColumns = 'repeat(4,1fr)';
+  const S = ['divertido', 'colorido', 'profesional'], D = ['a', 'b', 'c'];
+  KIT.THEMES.filter(t => !t.kind).forEach((th, i) => { const s = S[i % 3], d = D[(i + Math.floor(i / 3)) % 3]; items.push([th, KIT.build(th, {}, s, d)[0], s, d, th.name]); });
+  const pk = KIT.THEMES.find(t => t.kind === 'pack'); items.push([pk, KIT.build(pk, {}, 'colorido', 'a')[0], 'colorido', 'a', pk.name]);
+  items.push([pk, KIT.build(pk, {}, 'divertido', 'c')[3], 'divertido', 'c', 'Hoja de stickers']);
+} else if (mode === 'plantilla') {
+  g.style.gridTemplateColumns = 'repeat(5,1fr)';
+  const th = KIT.THEMES.find(t => t.id === (q.get('t') || 'historia')), s = q.get('s') || 'colorido', d = q.get('d') || 'b';
+  KIT.build(th, {}, s, d).forEach((sl, i) => items.push([th, sl, s, d, (i + 1) + '. ' + sl.name]));
+}
+items.forEach(([t, sl, s, d, lab], i) => {
+  const w = document.createElement('div'); g.appendChild(w);
+  const f = document.createElement('div'); f.className = 'f'; w.appendChild(f);
+  f.innerHTML = '<div style="background:#' + (sl.bg === 'cover' ? t.c.cbg : t.c.bg) + '">' + KIT.slideInner(t, sl, 'q' + i, s, d) + '</div>';
+  f.firstChild.style.transform = 'scale(' + f.clientWidth / 1920 + ')';
+  const c = document.createElement('small'); c.textContent = lab; w.appendChild(c);
+});
+</script></body></html>
