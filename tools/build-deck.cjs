@@ -46,7 +46,7 @@ ${[['pergamino', 1180, 150, 250, -10], ['adn', 1470, 110, 230, 8], ['libro', 168
 <h1 class="titulo">ExpoKit: plantillas escolares con stickers</h1>
 <p class="lead">10 temas con 3 estilos y 3 diseños cada uno, más una biblioteca con todos los stickers. Elige, personaliza con tu nombre y descarga en PowerPoint.</p>
 </div>
-<aside>Este deck es la vista previa de ExpoKit: una portada de muestra por tema. Las plantillas completas (10 diapositivas cada una) se descargan como .pptx desde la web de ExpoKit.</aside>
+<aside>Este deck es la vista previa de ExpoKit: una portada de muestra por tema. Las plantillas completas (9 diapositivas cada una) se descargan como .pptx desde la web de ExpoKit.</aside>
 </section>`;
 
 slides['como-usar'] = `<section id="como-usar">
@@ -82,9 +82,9 @@ ${KIT.slideInner(th, s, 'z' + th.id.slice(0, 4), sty, des)}
   order.push(id);
 });
 
-const desc = ['Título, subtítulo, nombre, curso y colegio', 'Las cuatro partes que escribes en la web', 'Texto, tres puntos clave y un dato curioso', 'Cuatro hitos con año y explicación', 'Dos columnas frente a frente', 'Una frase grande para captar atención', 'Tres ideas finales en tarjetas', 'Bibliografía en formato APA y ¡Gracias!', 'Los primeros 11 stickers del tema para copiar y pegar', 'Otros 10 stickers del tema'];
+const desc = ['Título, subtítulo, nombre, curso y colegio', 'Las cuatro partes que escribes en la web', 'Texto, tres puntos clave y un dato curioso', 'Cuatro hitos con año y explicación', 'Dos columnas frente a frente', 'Una frase grande para captar atención', 'Tres ideas finales en tarjetas', 'Bibliografía en formato APA y ¡Gracias!', 'Los 22 stickers del tema, con su nombre, para copiar y pegar'];
 slides.estructura = `<section id="estructura">
-<h2 class="titulo-2">Cada plantilla trae 10 diapositivas</h2>
+<h2 class="titulo-2">Cada plantilla trae 9 diapositivas</h2>
 <div class="grid8">
 ${KIT.SLIDE_NAMES.map((n, i) => `<div class="tile"><p class="n">${i + 1}</p><h3>${esc(n)}</h3><p class="txt">${esc(desc[i])}</p></div>`).join('\n')}
 </div>

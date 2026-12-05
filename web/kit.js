@@ -535,7 +535,7 @@
   }
 
   /* ---------- Las 9 diapositivas de cada plantilla ---------- */
-  const SLIDE_NAMES = ['Portada', 'Índice', 'Idea principal', 'Línea de tiempo', 'Comparación', 'Cita o dato', 'Conclusiones', 'Fuentes y cierre', 'Stickers para decorar', 'Más stickers'];
+  const SLIDE_NAMES = ['Portada', 'Índice', 'Idea principal', 'Línea de tiempo', 'Comparación', 'Cita o dato', 'Conclusiones', 'Fuentes y cierre', 'Stickers para decorar'];
   const GENERIC = { idx: ['Introducción', 'Desarrollo del tema', 'Ejemplos y casos', 'Conclusiones'], cmp: ['Primer elemento', 'Segundo elemento'] };
 
   function defaults(th) {
@@ -695,11 +695,10 @@
       }
       slides.push({ name: SLIDE_NAMES[0], bg: 'cover', els });
     }
-    /* Biblioteca: dos hojas de stickers por tema */
+    /* Biblioteca: una hoja de stickers por tema */
     if (th.kind === 'pack') {
       SUBJECTS.forEach((t, i) => {
-        slides.push(stickerSheet(t.name, t.st.slice(0, 11), i * 2 + 2, t.name));
-        slides.push(stickerSheet(t.name + ': más stickers', t.st.slice(11).concat(i === SUBJECTS.length - 1 ? ['chispa'] : []), i * 2 + 3, t.name + ' (2)'));
+        slides.push(stickerSheet(t.name, t.st.concat(i === SUBJECTS.length - 1 ? ['chispa'] : []), i + 2, t.name));
       });
       return slides;
     }
@@ -899,34 +898,34 @@
       push(7, els, 8);
     }
     }
-    /* 9 y 10. Hojas de stickers */
-    slides.push(stickerSheet('Stickers para decorar', st.slice(0, 11).concat('chispa'), 9, SLIDE_NAMES[8]));
-    slides.push(stickerSheet('Más stickers para decorar', st.slice(11), 10, SLIDE_NAMES[9]));
+    /* 9. Hoja de stickers: todos los del tema en una sola diapositiva */
+    slides.push(stickerSheet('Stickers para decorar', st.concat('chispa'), 9, SLIDE_NAMES[8]));
     return slides;
 
-    /* Hoja de stickers: hasta 12, con su nombre */
+    /* Hoja de stickers: hasta 24, con su nombre.
+       A y C: cuadrícula de 8 columnas y 3 filas. B: 6 columnas y 4 filas a la derecha de la banda.
+       La última fila incompleta queda centrada. */
     function stickerSheet(title, names, n, name, eyebrowTxt) {
       const els = header(title, null, eyebrowTxt);
       const INSTR = 'Copia y pega estos stickers en tus diapositivas: puedes girarlos y cambiar su tamaño.';
+      let g;
       if (D === 'b') {
         els.push(T({ x: 64, y: 600, w: 440, h: 300, text: INSTR, size: 34, color: tint(BAND, 0.85) }));
-        names.forEach((nm, i) => {
-          const cx = 750 + (i % 4) * 305, y = 100 + Math.floor(i / 4) * 290;
-          els.push(stk(nm, cx - 85, y, 170, fun ? (i % 2 ? 8 : -8) : 0), T({ x: cx - 145, y: y + 174, w: 290, h: 80, text: LABEL[nm], size: 32, color: c.soft, align: 'center', lh: 1.15 }));
-        });
+        g = { cols: 6, x0: 600, cw: 203, y0: 70, rh: 230, s: 124 };
       } else if (D === 'c') {
-        els.push(T({ x: 260, y: 262, w: 1400, h: 90, text: INSTR, size: 34, color: c.soft, align: 'center', lh: 1.2 }));
-        names.forEach((nm, i) => {
-          const cx = 293 + (i % 6) * 267, y = 370 + Math.floor(i / 6) * 285;
-          els.push(stk(nm, cx - 85, y, 170, fun ? (i % 2 ? 8 : -8) : 0), T({ x: cx - 130, y: y + 174, w: 260, h: 80, text: LABEL[nm], size: 32, color: c.soft, align: 'center', lh: 1.15 }));
-        });
+        els.push(T({ x: 260, y: 262, w: 1400, h: 44, text: INSTR, size: 30, color: c.soft, align: 'center', lh: 1.2 }));
+        g = { cols: 8, x0: 200, cw: 190, y0: 322, rh: 205, s: 112 };
       } else {
-        els.push(T({ x: 128, y: 262, w: 1660, h: 50, text: INSTR, size: 34, color: c.soft }));
-        names.forEach((nm, i) => {
-          const cx = 267 + (i % 6) * 277, y = 350 + Math.floor(i / 6) * 310;
-          els.push(stk(nm, cx - 95, y, 190, fun ? (i % 2 ? 8 : -8) : 0), T({ x: cx - 135, y: y + 196, w: 270, h: 84, text: LABEL[nm], size: 32, color: c.soft, align: 'center', lh: 1.15 }));
-        });
+        els.push(T({ x: 128, y: 266, w: 1660, h: 44, text: INSTR, size: 32, color: c.soft }));
+        g = { cols: 8, x0: 128, cw: 208, y0: 336, rh: 216, s: 122 };
       }
+      const rows = Math.ceil(names.length / g.cols);
+      names.forEach((nm, i) => {
+        const r = Math.floor(i / g.cols), inRow = r === rows - 1 ? names.length - r * g.cols : g.cols;
+        const cx = g.x0 + ((i % g.cols) + (g.cols - inRow) / 2 + 0.5) * g.cw, y = g.y0 + r * g.rh;
+        els.push(stk(nm, cx - g.s / 2, y, g.s, fun ? (i % 2 ? 8 : -8) : 0),
+          T({ x: cx - g.cw / 2 + 4, y: y + g.s + 4, w: g.cw - 8, h: 66, text: LABEL[nm], size: 28, color: c.soft, align: 'center', lh: 1.1 }));
+      });
       return { name, bg: 'content', els: els.concat(footer(n)) };
     }
   }
