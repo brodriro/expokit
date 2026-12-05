@@ -280,6 +280,81 @@
     mechero: 'mechero', volcan: 'volcán', protectoras: 'gafas de laboratorio', elemento: 'elemento químico', cometa: 'cometa', radiactivo: 'radiactivo', onda: 'onda', hielo: 'cubo de hielo', gotero: 'gotero', prisma: 'prisma',
     dron: 'dron', impresora: 'impresora 3D', usb: 'memoria USB', raton: 'ratón', teclado: 'teclado', camara: 'cámara', tablet: 'tableta', servidor: 'servidor', qr: 'código QR', smartwatch: 'reloj inteligente'
   });
+  /* Cuarta tanda: stickers de Política e Inglés (21 por tema) */
+  const HAND = (skin, line) => '<rect x="34" y="98" width="20" height="54" rx="10" fill="#' + skin + '" stroke="#' + line + '" stroke-width="5" transform="rotate(-35 44 125)"/>' +
+    [[62, 50], [82, 34], [102, 38], [122, 54]].map(f => '<rect x="' + f[0] + '" y="' + f[1] + '" width="20" height="' + (120 - f[1]) + '" rx="10" fill="#' + skin + '" stroke="#' + line + '" stroke-width="5"/>').join('') +
+    '<rect x="58" y="94" width="88" height="82" rx="32" fill="#' + skin + '" stroke="#' + line + '" stroke-width="5"/><path d="M66 100h72" stroke="#' + skin + '" stroke-width="8"/>';
+  const TXT = (x, y, s, fill, t, face) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="' + (face || "'Trebuchet MS', Arial, sans-serif") + '" font-size="' + s + '" font-weight="700" fill="#' + fill + '">' + t + '</text>';
+  Object.assign(S, {
+    /* política */
+    capitolio: '<rect x="30" y="150" width="140" height="18" rx="3" fill="#CBD5E0" stroke="#2D3748" stroke-width="4"/><rect x="44" y="100" width="112" height="50" fill="#EDF2F7" stroke="#2D3748" stroke-width="4"/>' +
+      loop(5, i => '<rect x="' + (54 + i * 20) + '" y="106" width="10" height="40" rx="2" fill="#CBD5E0"/>') +
+      '<path d="M38 100l62-18 62 18z" fill="#E2E8F0" stroke="#2D3748" stroke-width="4" stroke-linejoin="round"/><rect x="72" y="70" width="56" height="14" fill="#E2E8F0" stroke="#2D3748" stroke-width="4"/><path d="M74 70a26 28 0 0 1 52 0z" fill="#F6E05E" stroke="#2D3748" stroke-width="4"/><path d="M100 42V24" stroke="#2D3748" stroke-width="4"/><path d="M100 24l16 6-16 6z" fill="#C53030"/>',
+    mazo: '<rect x="36" y="150" width="128" height="22" rx="7" fill="#975A16" stroke="#5F370E" stroke-width="4"/><g transform="rotate(-35 100 92)"><rect x="94" y="82" width="12" height="88" rx="5" fill="#B7791F" stroke="#5F370E" stroke-width="4"/><rect x="60" y="48" width="80" height="38" rx="10" fill="#975A16" stroke="#5F370E" stroke-width="5"/><rect x="72" y="48" width="10" height="38" fill="#D69E2E"/><rect x="118" y="48" width="10" height="38" fill="#D69E2E"/></g>',
+    papeleta: '<g transform="rotate(-6 100 96)"><rect x="46" y="28" width="108" height="136" rx="8" fill="#FFFFFF" stroke="#2D3748" stroke-width="5"/><rect x="62" y="48" width="30" height="30" rx="5" fill="none" stroke="#2D3748" stroke-width="4"/><path d="M67 62l9 10 18-24" stroke="#C53030" stroke-width="7" fill="none" ' + ST + '/><path d="M102 64h36M62 102h76M62 122h76M62 142h52" stroke="#A0AEC0" stroke-width="6" stroke-linecap="round"/></g>',
+    constitucion: '<rect x="146" y="36" width="10" height="132" rx="3" fill="#EDF2F7" stroke="#A0AEC0" stroke-width="3"/><rect x="48" y="28" width="102" height="146" rx="8" fill="#2C4A8A" stroke="#1A2B50" stroke-width="5"/><rect x="48" y="28" width="18" height="146" fill="#1A2B50"/><rect x="80" y="52" width="56" height="10" rx="5" fill="#E8C35A"/><rect x="86" y="70" width="44" height="6" rx="3" fill="#E8C35A"/>' + star5(108, 122, 26, 'F6E05E'),
+    podio: '<path d="M118 74c4-20 10-30 22-40" stroke="#4A5568" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="132" y="20" width="18" height="26" rx="9" fill="#2D3748" transform="rotate(35 141 33)"/><path d="M56 86h88l-12 86H68z" fill="#975A16" stroke="#5F370E" stroke-width="5" stroke-linejoin="round"/><rect x="46" y="72" width="108" height="18" rx="4" fill="#B7791F" stroke="#5F370E" stroke-width="5"/>' + star5(100, 128, 18, 'E8C35A'),
+    microfono: '<rect x="76" y="22" width="48" height="86" rx="24" fill="#A0AEC0" stroke="#2D3748" stroke-width="5"/><path d="M80 56h40M80 72h40M80 88h40" stroke="#4A5568" stroke-width="3"/><path d="M58 90c0 30 18 44 42 44s42-14 42-44" stroke="#2D3748" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M100 134v26" stroke="#2D3748" stroke-width="8"/><rect x="64" y="158" width="72" height="14" rx="7" fill="#2D3748"/>',
+    banda: '<path d="M40 34l42-6 76 128-34 14z" fill="#C53030" stroke="#822727" stroke-width="5" stroke-linejoin="round"/><path d="M58 32l14-2 70 120-12 5z" fill="#F6E05E"/><circle cx="134" cy="156" r="24" fill="#E8C35A" stroke="#975A16" stroke-width="5"/>' + star5(134, 156, 13, 'FFF5D6'),
+    escano: '<path d="M12 152h176" stroke="#2D3748" stroke-width="6" stroke-linecap="round"/>' +
+      [[38, 5], [60, 7], [82, 9]].map(r => loop(r[1], i => { const k = i / (r[1] - 1), a = Math.PI + k * Math.PI; return '<circle cx="' + (100 + r[0] * Math.cos(a)).toFixed(1) + '" cy="' + (140 + r[0] * Math.sin(a)).toFixed(1) + '" r="8.5" fill="#' + (k < 0.4 ? 'C53030' : k < 0.62 ? 'D69E2E' : '2B6CB0') + '" stroke="#1A202C" stroke-width="2.5"/>'; })).join('') +
+      '<rect x="88" y="124" width="24" height="24" rx="4" fill="#4A5568" stroke="#1A202C" stroke-width="3"/>',
+    manoalzada: HAND('F6C99B', '9C5B2E'),
+    debate: '<path d="M24 34h92a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12H62l-22 20 4-20H24a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12z" fill="#2B6CB0" stroke="#1A365D" stroke-width="5" stroke-linejoin="round"/><path d="M32 60h70M32 78h48" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M84 90h92a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12h-20l4 22-24-22H84a12 12 0 0 1-12-12v-40a12 12 0 0 1 12-12z" fill="#C53030" stroke="#742A2A" stroke-width="5" stroke-linejoin="round"/><path d="M92 114h76M92 132h50" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>',
+    pancarta: '<rect x="94" y="96" width="12" height="84" rx="4" fill="#975A16" stroke="#5F370E" stroke-width="4"/><g transform="rotate(-5 100 70)"><rect x="28" y="28" width="144" height="84" rx="8" fill="#FFF5D6" stroke="#2D3748" stroke-width="5"/><path d="M52 54h96M52 72h96M70 90h60" stroke="#C53030" stroke-width="10" stroke-linecap="round"/></g>',
+    chapa: '<circle cx="100" cy="100" r="72" fill="#FFFFFF" stroke="#1A365D" stroke-width="6"/><path d="M40 100a60 60 0 0 1 120 0z" fill="#2B6CB0"/><path d="M40 100a60 60 0 0 0 120 0z" fill="#C53030"/><rect x="40" y="94" width="120" height="12" fill="#FFFFFF"/>' + star5(100, 70, 20, 'FFFFFF').replace('#B7791F', '#E2E8F0') + '<path d="M66 128h68M80 144h40" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>',
+    firma: '<rect x="30" y="30" width="108" height="140" rx="6" fill="#FFFFFF" stroke="#2D3748" stroke-width="5"/><path d="M46 56h76M46 74h76M46 92h56" stroke="#A0AEC0" stroke-width="6" stroke-linecap="round"/><path d="M46 138c10-18 18-18 16 0s14-16 18-6 10 6 16-2" stroke="#2B6CB0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M46 152h76" stroke="#2D3748" stroke-width="3"/>' +
+      '<g transform="rotate(38 150 110)"><rect x="142" y="48" width="18" height="84" rx="5" fill="#2C4A8A" stroke="#1A202C" stroke-width="4"/><path d="M142 132h18l-9 20z" fill="#E8C35A" stroke="#1A202C" stroke-width="4" stroke-linejoin="round"/></g>',
+    banderines: [52, 116].map((y0, row) => '<path d="M10 ' + y0 + 'Q100 ' + (y0 + 60) + ' 190 ' + y0 + '" stroke="#4A5568" stroke-width="4" fill="none"/>' +
+      loop(6, i => { const x = 26 + i * 29.6, t = (x - 10) / 180, y = y0 + 60 * t * (1 - t); return '<path d="M' + (x - 12).toFixed(1) + ' ' + y.toFixed(1) + 'h24l-12 32z" fill="#' + ['C53030', 'F6E05E', '2B6CB0', '38A169'][(i + row) % 4] + '" stroke="#1A202C" stroke-width="3" stroke-linejoin="round"/>'; })).join(''),
+    credencial: '<rect x="20" y="48" width="160" height="108" rx="12" fill="#EBF4FF" stroke="#2C4A8A" stroke-width="5"/><path d="M20 72V60a12 12 0 0 1 12-12h136a12 12 0 0 1 12 12v12z" fill="#2C4A8A"/><rect x="34" y="84" width="46" height="58" rx="6" fill="#CBD5E0"/><circle cx="57" cy="106" r="11" fill="#718096"/><path d="M41 140c2-16 30-16 32 0z" fill="#718096"/><path d="M94 94h70M94 112h70M94 130h46" stroke="#718096" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="60" r="5" fill="#E8C35A"/>',
+    votoelectronico: '<rect x="32" y="26" width="136" height="106" rx="10" fill="#2D3748" stroke="#1A202C" stroke-width="5"/><rect x="44" y="38" width="112" height="82" rx="4" fill="#C6F6D5"/><path d="M72 80l18 18 36-38" stroke="#2F855A" stroke-width="11" fill="none" ' + ST + '/><path d="M60 132h80l12 40H48z" fill="#4A5568" stroke="#1A202C" stroke-width="5" stroke-linejoin="round"/><rect x="74" y="146" width="52" height="10" rx="5" fill="#A0AEC0"/>',
+    leyes: '<rect x="28" y="134" width="144" height="30" rx="5" fill="#9B2C2C" stroke="#5A1A1A" stroke-width="4"/><rect x="40" y="104" width="126" height="30" rx="5" fill="#2C4A8A" stroke="#1A2B50" stroke-width="4"/><rect x="32" y="74" width="134" height="30" rx="5" fill="#276749" stroke="#1C4532" stroke-width="4"/><path d="M46 89h24M56 119h24M42 149h24" stroke="#E8C35A" stroke-width="5"/>' +
+      '<circle cx="138" cy="42" r="30" fill="#FFF5D6" stroke="#B7791F" stroke-width="5"/>' + TXT(138, 60, 48, 'B7791F', '&#167;', 'Georgia, serif'),
+    television: '<path d="M80 22l20 20 20-20" stroke="#1A202C" stroke-width="5" fill="none" ' + ST + '/><path d="M68 150l-8 20M132 150l8 20" stroke="#1A202C" stroke-width="7" stroke-linecap="round"/><rect x="24" y="42" width="152" height="110" rx="12" fill="#4A5568" stroke="#1A202C" stroke-width="5"/><rect x="36" y="54" width="128" height="86" rx="6" fill="#BEE3F8"/><circle cx="100" cy="86" r="15" fill="#2D3748"/><path d="M76 118c2-18 46-18 48 0z" fill="#2D3748"/><rect x="36" y="118" width="128" height="22" fill="#C53030"/><path d="M46 129h64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>',
+    libertad: '<rect x="16" y="80" width="74" height="42" rx="21" fill="none" stroke="#4A5568" stroke-width="13" transform="rotate(-18 53 101)"/><rect x="110" y="80" width="74" height="42" rx="21" fill="none" stroke="#4A5568" stroke-width="13" transform="rotate(-18 147 101)"/><rect x="16" y="80" width="74" height="42" rx="21" fill="none" stroke="#A0AEC0" stroke-width="5" transform="rotate(-18 53 101)"/><rect x="110" y="80" width="74" height="42" rx="21" fill="none" stroke="#A0AEC0" stroke-width="5" transform="rotate(-18 147 101)"/>' +
+      '<path d="M100 66V42M84 72L70 56M116 72l14-16M100 136v24M84 130l-14 16M116 130l14 16" stroke="#D69E2E" stroke-width="7" stroke-linecap="round"/>',
+    resultados: '<circle cx="100" cy="100" r="72" fill="#2B6CB0" stroke="#1A202C" stroke-width="5"/><path d="M100 100V28a72 72 0 0 1 68.5 94.2z" fill="#C53030" stroke="#1A202C" stroke-width="5" stroke-linejoin="round"/><path d="M100 100l68.5 22.2A72 72 0 0 1 57.7 158.2z" fill="#D69E2E" stroke="#1A202C" stroke-width="5" stroke-linejoin="round"/>',
+    cartel: '<path d="M64 120l-14 56M136 120l14 56" stroke="#4A5568" stroke-width="7" stroke-linecap="round"/><path d="M38 28h124a8 8 0 0 1 8 8v60H30V36a8 8 0 0 1 8-8z" fill="#2C4A8A"/><path d="M30 96h140v22a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="#C53030"/><rect x="30" y="28" width="140" height="98" rx="8" fill="none" stroke="#1A2B50" stroke-width="5"/>' + star5(100, 62, 24, 'F6E05E') + '<path d="M56 111h88" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>',
+    /* inglés */
+    bocadillo: '<path d="M40 34h120a20 20 0 0 1 20 20v62a20 20 0 0 1-20 20H94l-36 30 6-30H40a20 20 0 0 1-20-20V54a20 20 0 0 1 20-20z" fill="#FFFFFF" stroke="#C23B52" stroke-width="7" stroke-linejoin="round"/>' + TXT(100, 106, 58, 'C23B52', 'Hi!'),
+    abc: [[24, 100, 'E53E3E', 'A', -6], [108, 100, '3182CE', 'B', 5], [64, 34, 'D69E2E', 'C', 4]].map(b => '<g transform="rotate(' + b[4] + ' ' + (b[0] + 34) + ' ' + (b[1] + 34) + ')"><rect x="' + b[0] + '" y="' + b[1] + '" width="68" height="68" rx="9" fill="#' + b[2] + '" stroke="#1A202C" stroke-width="4"/>' + TXT(b[0] + 34, b[1] + 50, 46, 'FFFFFF', b[3]) + '</g>').join(''),
+    diccionario: '<rect x="140" y="34" width="12" height="134" rx="3" fill="#F7FAFC" stroke="#A0AEC0" stroke-width="3"/><rect x="46" y="26" width="98" height="148" rx="8" fill="#0E7490" stroke="#164E63" stroke-width="5"/><rect x="46" y="26" width="16" height="148" fill="#164E63"/><rect x="72" y="50" width="62" height="44" rx="6" fill="#FFFFFF"/>' + TXT(103, 82, 26, '0E7490', 'A&#8211;Z') + '<path d="M76 122h54M76 140h36" stroke="#A5F3FC" stroke-width="6" stroke-linecap="round"/>',
+    torrereloj: '<path d="M100 22V8" stroke="#2D3748" stroke-width="4"/><path d="M66 70l34-48 34 48z" fill="#4A5568" stroke="#2D3748" stroke-width="5" stroke-linejoin="round"/><rect x="70" y="68" width="60" height="108" fill="#D6BC8A" stroke="#7A5A2E" stroke-width="5"/><circle cx="100" cy="98" r="21" fill="#FFFFF0" stroke="#7A5A2E" stroke-width="4"/><path d="M100 98V84M100 98l10 6" stroke="#1A202C" stroke-width="4" stroke-linecap="round"/><path d="M84 132h32M84 148h32" stroke="#B7935A" stroke-width="4"/><rect x="56" y="170" width="88" height="12" rx="3" fill="#7A5A2E"/>',
+    busdos: '<rect x="24" y="40" width="152" height="118" rx="16" fill="#E53E3E" stroke="#822727" stroke-width="5"/><path d="M24 98h152" stroke="#822727" stroke-width="4"/>' + loop(4, i => '<rect x="' + (36 + i * 35) + '" y="52" width="27" height="32" rx="4" fill="#BEE3F8"/>') + loop(3, i => '<rect x="' + (36 + i * 35) + '" y="108" width="27" height="26" rx="4" fill="#BEE3F8"/>') +
+      '<rect x="141" y="108" width="24" height="44" rx="3" fill="#BEE3F8"/><circle cx="60" cy="160" r="17" fill="#2D3748" stroke="#1A202C" stroke-width="4"/><circle cx="140" cy="160" r="17" fill="#2D3748" stroke="#1A202C" stroke-width="4"/><circle cx="60" cy="160" r="6" fill="#A0AEC0"/><circle cx="140" cy="160" r="6" fill="#A0AEC0"/>',
+    tetera: '<path d="M150 104c22-6 30 14 18 28s-20 6-24 0" fill="none" stroke="#2C5282" stroke-width="8" stroke-linecap="round"/><path d="M48 116c-18-10-28-30-32-44 14 4 28 16 36 28" fill="#FFFFFF" stroke="#2C5282" stroke-width="5" stroke-linejoin="round"/><ellipse cx="98" cy="120" rx="56" ry="46" fill="#FFFFFF" stroke="#2C5282" stroke-width="5"/><path d="M74 78c0-16 48-16 48 0z" fill="#90CDF4" stroke="#2C5282" stroke-width="5"/><circle cx="98" cy="58" r="8" fill="#2C5282"/><path d="M56 118h84" stroke="#90CDF4" stroke-width="9" stroke-linecap="round"/><circle cx="98" cy="140" r="7" fill="#C23B52"/><path d="M62 166h72" stroke="#2C5282" stroke-width="6" stroke-linecap="round"/>',
+    buzonrojo: '<path d="M60 64a40 32 0 0 1 80 0v106H60z" fill="#E53E3E" stroke="#822727" stroke-width="5"/><rect x="52" y="58" width="96" height="14" rx="4" fill="#C53030" stroke="#822727" stroke-width="4"/><rect x="74" y="88" width="52" height="9" rx="4" fill="#2D3748"/><rect x="78" y="112" width="44" height="32" rx="4" fill="#FED7D7"/><path d="M86 122h28M86 134h18" stroke="#C53030" stroke-width="4" stroke-linecap="round"/><rect x="50" y="166" width="100" height="14" rx="4" fill="#2D3748"/>',
+    cabina: '<rect x="58" y="44" width="84" height="138" rx="6" fill="#E53E3E" stroke="#822727" stroke-width="5"/><path d="M56 48a44 20 0 0 1 88 0z" fill="#C53030" stroke="#822727" stroke-width="5"/><rect x="66" y="54" width="68" height="12" fill="#FFFFF0"/><rect x="68" y="74" width="64" height="88" fill="#BEE3F8" stroke="#822727" stroke-width="4"/><path d="M89 74v88M111 74v88M68 103h64M68 132h64" stroke="#822727" stroke-width="4"/><rect x="128" y="112" width="6" height="16" rx="2" fill="#F6E05E"/>',
+    bombin: '<ellipse cx="100" cy="142" rx="80" ry="20" fill="#2D3748" stroke="#1A202C" stroke-width="5"/><path d="M48 140c0-62 22-86 52-86s52 24 52 86z" fill="#2D3748" stroke="#1A202C" stroke-width="5"/><path d="M50 120h100v16H50z" fill="#718096"/><path d="M70 76c6-10 16-14 26-14" stroke="#4A5568" stroke-width="6" fill="none" stroke-linecap="round"/>',
+    paraguas: '<path d="M100 104v52c0 20-28 20-28 2" stroke="#2D3748" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M100 30V16" stroke="#2D3748" stroke-width="6" stroke-linecap="round"/><path d="M22 106a78 76 0 0 1 156 0c-13-11-26-11-39 0-13-11-26-11-39 0-13-11-26-11-39 0-13-11-26-11-39 0z" fill="#3182CE" stroke="#1A365D" stroke-width="5" stroke-linejoin="round"/><path d="M61 106c4-42 18-66 39-76M139 106c-4-42-18-66-39-76" stroke="#1A365D" stroke-width="4" fill="none"/><path d="M100 30v76" stroke="#1A365D" stroke-width="4"/>',
+    taxi: '<rect x="80" y="42" width="40" height="18" rx="4" fill="#2D3748"/>' + TXT(100, 56, 12, 'F6E05E', 'TAXI', 'Arial, sans-serif') + '<path d="M34 118l16-42c4-10 10-14 20-14h60c10 0 16 4 20 14l16 42z" fill="#F6E05E" stroke="#975A16" stroke-width="5" stroke-linejoin="round"/><path d="M60 114l9-34h25v34zM106 114V80h25l9 34z" fill="#BEE3F8"/><rect x="18" y="112" width="164" height="42" rx="12" fill="#F6E05E" stroke="#975A16" stroke-width="5"/><path d="M22 134h156" stroke="#2D3748" stroke-width="7" stroke-dasharray="10 10"/><circle cx="56" cy="156" r="17" fill="#2D3748"/><circle cx="144" cy="156" r="17" fill="#2D3748"/><circle cx="56" cy="156" r="6" fill="#A0AEC0"/><circle cx="144" cy="156" r="6" fill="#A0AEC0"/>',
+    traduccion: '<path d="M20 26h84a12 12 0 0 1 12 12v54a12 12 0 0 1-12 12H58l-22 20 3-20H20a12 12 0 0 1-12-12V38a12 12 0 0 1 12-12z" fill="#ED8936" stroke="#9C4221" stroke-width="5" stroke-linejoin="round"/>' + TXT(62, 80, 38, 'FFFFFF', 'ES') +
+      '<path d="M96 82h84a12 12 0 0 1 12 12v54a12 12 0 0 1-12 12h-19l3 20-22-20H96a12 12 0 0 1-12-12V94a12 12 0 0 1 12-12z" fill="#3182CE" stroke="#1A365D" stroke-width="5" stroke-linejoin="round"/>' + TXT(138, 136, 38, 'FFFFFF', 'EN'),
+    maleta: '<rect x="76" y="30" width="48" height="28" rx="10" fill="none" stroke="#5F370E" stroke-width="8"/><rect x="28" y="52" width="144" height="112" rx="14" fill="#DD6B20" stroke="#7B341E" stroke-width="5"/><path d="M62 52v112M138 52v112" stroke="#7B341E" stroke-width="6"/><rect x="40" y="82" width="42" height="26" rx="5" fill="#FFFFFF" transform="rotate(-10 61 95)"/><circle cx="118" cy="124" r="15" fill="#F6E05E" stroke="#B7791F" stroke-width="3"/><circle cx="54" cy="170" r="8" fill="#2D3748"/><circle cx="146" cy="170" r="8" fill="#2D3748"/>',
+    avion: '<g transform="rotate(35 100 100)"><path d="M86 84L22 120v16l64-18zM114 84l64 36v16l-64-18z" fill="#3182CE" stroke="#1A365D" stroke-width="5" stroke-linejoin="round"/><path d="M90 148l-26 18v10l28-8zM110 148l26 18v10l-28-8z" fill="#3182CE" stroke="#1A365D" stroke-width="4" stroke-linejoin="round"/><path d="M100 18c10 0 14 14 14 30v100c0 10-6 26-14 32-8-6-14-22-14-32V48c0-16 4-30 14-30z" fill="#EDF2F7" stroke="#2D3748" stroke-width="5"/><circle cx="100" cy="48" r="6" fill="#90CDF4"/></g>',
+    postal: '<g transform="rotate(-6 100 100)"><rect x="16" y="42" width="168" height="116" rx="8" fill="#FFFAF0" stroke="#975A16" stroke-width="5"/><path d="M100 58v86" stroke="#CBD5E0" stroke-width="3"/><path d="M32 78h52M32 96h52M32 114h40" stroke="#A0AEC0" stroke-width="5" stroke-linecap="round"/><rect x="142" y="54" width="30" height="36" fill="#E53E3E" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="4 3"/><path d="M110 112h62M110 128h62M110 144h42" stroke="#4A5568" stroke-width="4" stroke-linecap="round"/></g>',
+    flashcards: '<rect x="50" y="26" width="124" height="86" rx="10" fill="#FEFCBF" stroke="#975A16" stroke-width="4" transform="rotate(9 112 69)"/><g transform="rotate(-6 96 118)"><rect x="26" y="70" width="140" height="96" rx="10" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="5"/>' + TXT(96, 132, 42, '2B6CB0', 'cat') + '</g>' + star5(160, 150, 16, 'F6E05E'),
+    hamburguesa: '<path d="M36 94c0-36 28-54 64-54s64 18 64 54z" fill="#ED8936" stroke="#9C4221" stroke-width="5"/><ellipse cx="76" cy="62" rx="4" ry="2.5" fill="#FFF5D6"/><ellipse cx="102" cy="54" rx="4" ry="2.5" fill="#FFF5D6"/><ellipse cx="126" cy="66" rx="4" ry="2.5" fill="#FFF5D6"/><ellipse cx="92" cy="76" rx="4" ry="2.5" fill="#FFF5D6"/>' +
+      '<path d="M28 102q12-12 24 0t24 0 24 0 24 0 24 0 24 0" fill="none" stroke="#38A169" stroke-width="9" stroke-linecap="round"/><rect x="32" y="108" width="136" height="24" rx="12" fill="#7B341E" stroke="#4A1F0E" stroke-width="4"/><path d="M40 108h120l-12 14-10-8-12 12-14-10-12 12-14-10-12 12-14-10z" fill="#F6E05E"/><path d="M36 136h128v8c0 12-10 22-22 22H58c-12 0-22-10-22-22z" fill="#ED8936" stroke="#9C4221" stroke-width="5"/>',
+    estrellaoro: star5(100, 90, 74, 'F6E05E') + '<circle cx="86" cy="88" r="5" fill="#744210"/><circle cx="114" cy="88" r="5" fill="#744210"/><path d="M86 106c8 8 20 8 28 0" stroke="#744210" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="34" y="158" width="132" height="32" rx="16" fill="#38A169" stroke="#22543D" stroke-width="4"/>' + TXT(100, 181, 21, 'FFFFFF', 'Good job!'),
+    saludo: '<g transform="rotate(-18 100 120)">' + HAND('E0A878', '8B5A2B') + '</g><path d="M150 36c12 10 16 22 14 34M168 24c18 14 22 34 20 50" stroke="#3182CE" stroke-width="6" fill="none" stroke-linecap="round"/>',
+    altavoz: '<path d="M30 78h30l44-34v112l-44-34H30z" fill="#4A5568" stroke="#1A202C" stroke-width="5" stroke-linejoin="round"/><path d="M124 76c10 14 10 34 0 48M144 60c20 24 20 56 0 80M164 44c28 32 28 80 0 112" stroke="#C23B52" stroke-width="8" fill="none" stroke-linecap="round"/>',
+    dona: '<circle cx="100" cy="104" r="68" fill="#D69E2E" stroke="#975A16" stroke-width="5"/><path d="M38 98c0-38 30-60 62-60s62 22 62 60c-8 12-16 2-22 10s-14 6-20 0-14-8-20 0-14 8-20 0-12-8-18 0-14 4-24-10z" fill="#F687B3" stroke="#B83280" stroke-width="4" stroke-linejoin="round"/>' +
+      [[64, 70, 'FFFFFF', 20], [86, 52, '4299E1', -30], [128, 58, 'F6E05E', 40], [140, 86, 'FFFFFF', -10], [60, 92, '48BB78', 60], [114, 76, '48BB78', 10]].map(p => '<rect x="' + (p[0] - 7) + '" y="' + (p[1] - 2.5) + '" width="14" height="5" rx="2.5" fill="#' + p[2] + '" transform="rotate(' + p[3] + ' ' + p[0] + ' ' + p[1] + ')"/>').join('') +
+      '<circle cx="100" cy="100" r="20" fill="#FFFFFF" stroke="#975A16" stroke-width="5"/>'
+  });
+  Object.assign(LABEL, {
+    capitolio: 'congreso', mazo: 'mazo de juez', papeleta: 'papeleta de voto', constitucion: 'constitución', podio: 'atril', microfono: 'micrófono',
+    banda: 'banda presidencial', escano: 'hemiciclo', manoalzada: 'mano alzada', debate: 'debate', pancarta: 'pancarta',
+    chapa: 'chapa de campaña', firma: 'firma', banderines: 'banderines', credencial: 'credencial de votante', votoelectronico: 'voto electrónico',
+    leyes: 'libros de leyes', television: 'noticiero', libertad: 'cadena rota', resultados: 'resultados', cartel: 'cartel de campaña',
+    bocadillo: 'bocadillo «Hi!»', abc: 'bloques ABC', diccionario: 'diccionario', torrereloj: 'torre del reloj', busdos: 'autobús de dos pisos', tetera: 'tetera',
+    buzonrojo: 'buzón rojo', cabina: 'cabina telefónica', bombin: 'bombín', paraguas: 'paraguas', taxi: 'taxi',
+    traduccion: 'traducción', maleta: 'maleta', avion: 'avión', postal: 'postal', flashcards: 'tarjetas de vocabulario', hamburguesa: 'hamburguesa',
+    estrellaoro: 'estrella «Good job!»', saludo: 'saludo', altavoz: 'altavoz', dona: 'dona'
+  });
   const EXTRA3 = {
     historia: ['espada', 'sarcofago', 'catapulta', 'cofre', 'mapatesoro', 'antorcha', 'laurel', 'sello', 'arcoflecha', 'rueda'],
     economia: ['billetera', 'lingote', 'banco', 'etiqueta', 'divisas', 'bolsa', 'fabrica', 'contenedor', 'caja', 'frasco'],
@@ -290,20 +365,25 @@
     negocios: ['acuerdo', 'corbata', 'presentacion', 'embudo', 'email', 'tarjetavisita', 'carpeta', 'clip', 'valoracion', 'meta'],
     matematicas: ['triangulo', 'sigma', 'fraccion', 'escuadra', 'cinta', 'plano', 'espiral', 'cilindro', 'ecuacion', 'numeros'],
     ciencias: ['mechero', 'volcan', 'protectoras', 'elemento', 'cometa', 'radiactivo', 'onda', 'hielo', 'gotero', 'prisma'],
-    tecnologia: ['dron', 'impresora', 'usb', 'raton', 'teclado', 'camara', 'tablet', 'servidor', 'qr', 'smartwatch']
+    tecnologia: ['dron', 'impresora', 'usb', 'raton', 'teclado', 'camara', 'tablet', 'servidor', 'qr', 'smartwatch'],
+    politica: ['chapa', 'firma', 'banderines', 'credencial', 'votoelectronico', 'leyes', 'television', 'libertad', 'resultados', 'cartel'],
+    ingles: ['traduccion', 'maleta', 'avion', 'postal', 'flashcards', 'hamburguesa', 'estrellaoro', 'saludo', 'altavoz', 'dona']
   };
   const EXTRA2 = { historia: ['piramide', 'anfora', 'casco', 'velero', 'llave'], economia: ['tarjeta', 'carrito', 'bolsadinero', 'balanza', 'recibo'],
     biologia: ['pez', 'hongo', 'abeja', 'flor', 'bacteria'], sociales: ['casa', 'urna', 'brujula', 'bus', 'burbuja'],
     literatura: ['mascaras', 'lapiz', 'taza', 'carta', 'marcador'], religion: ['campana', 'luna', 'loto', 'faro', 'rama'],
     negocios: ['pizarra', 'calendario', 'trofeo', 'tienda', 'engranaje'], matematicas: ['dado', 'cubo', 'raiz', 'porcentaje', 'abaco'],
-    ciencias: ['lupa', 'termometro', 'gota', 'molecula', 'telescopio'], tecnologia: ['celular', 'bateria', 'mando', 'candado', 'satelite'] };
+    ciencias: ['lupa', 'termometro', 'gota', 'molecula', 'telescopio'], tecnologia: ['celular', 'bateria', 'mando', 'candado', 'satelite'],
+    politica: ['banda', 'escano', 'manoalzada', 'debate', 'pancarta'], ingles: ['buzonrojo', 'cabina', 'bombin', 'paraguas', 'taxi'] };
 
   const EXTRA = { historia: ['corona', 'escudo', 'castillo'], economia: ['billete', 'pastel', 'calculadora'], biologia: ['microscopio', 'mariposa', 'arbol'],
     sociales: ['bandera', 'megafono', 'edificio'], literatura: ['tintero', 'gafas', 'libros'], religion: ['corazon', 'sol', 'arcoiris'],
-    negocios: ['diana', 'crecimiento', 'portatil'], matematicas: ['regla', 'transportador', 'infinito'], ciencias: ['iman', 'tubo', 'planeta'], tecnologia: ['wifi', 'cursor', 'nube'] };
+    negocios: ['diana', 'crecimiento', 'portatil'], matematicas: ['regla', 'transportador', 'infinito'], ciencias: ['iman', 'tubo', 'planeta'], tecnologia: ['wifi', 'cursor', 'nube'],
+    politica: ['constitucion', 'podio', 'microfono'], ingles: ['torrereloj', 'busdos', 'tetera'] };
   const PAL = { historia: ['9B2C2C', 'B7791F', '2C5282', '276749'], economia: ['1E4E8C', 'B7791F', '2F855A', 'C05621'], biologia: ['2F855A', 'C08A1E', '3182CE', 'B83280'],
     sociales: ['B5432F', '2A7F7F', 'B7791F', '6B46C1'], literatura: ['8E2A2B', 'B7791F', '2C5282', '6B46C1'], religion: ['2C4A8A', 'B7791F', '2F855A', '9B2C2C'],
-    negocios: ['C2501A', '2B6CB0', '2F855A', '6B46C1'], matematicas: ['2F55D4', 'D9480F', '0C8599', 'C2255C'], ciencias: ['5B3FC4', '0C8599', 'D6336C', 'D9480F'], tecnologia: ['0F7B5A', '2B6CB0', '805AD5', 'D53F8C'] };
+    negocios: ['C2501A', '2B6CB0', '2F855A', '6B46C1'], matematicas: ['2F55D4', 'D9480F', '0C8599', 'C2255C'], ciencias: ['5B3FC4', '0C8599', 'D6336C', 'D9480F'], tecnologia: ['0F7B5A', '2B6CB0', '805AD5', 'D53F8C'],
+    politica: ['B42334', '2B4C9B', 'B7791F', '2F7A5A'], ingles: ['C23B52', '0E7490', 'C26A05', '4C51BF'] };
   const tint = (hex, t) => { const n = parseInt(hex, 16); const m = v => Math.round(v + (255 - v) * t); return ((1 << 24) | (m(n >> 16) << 16) | (m((n >> 8) & 255) << 8) | m(n & 255)).toString(16).slice(1).toUpperCase(); };
   const STYLES = [
     { id: 'divertido', name: 'Divertido', desc: 'Confeti, tarjetas inclinadas y muchos stickers' },
@@ -374,7 +454,17 @@
       head: 'Courier New', body: 'Verdana', hb: true, hi: false,
       c: { bg: 'F1F5F9', panel: 'FFFFFF', ink: '0F172A', soft: '475569', accent: '0F7B5A', accent2: '34D399', on: 'FFFFFF', cbg: '0F172A', cink: 'E2E8F0', csoft: 'A9B6C8', caccent: '34D399' },
       st: ['robot', 'chip', 'codigo'],
-      sample: { titulo: 'Inteligencia artificial', subtitulo: 'Cómo funciona y cómo usarla con responsabilidad', idx: ['¿Qué es la IA?', 'Cómo aprende una máquina', 'Usos en la vida diaria', 'Ética y responsabilidad'], cmp: ['Ventajas', 'Riesgos'] } }
+      sample: { titulo: 'Inteligencia artificial', subtitulo: 'Cómo funciona y cómo usarla con responsabilidad', idx: ['¿Qué es la IA?', 'Cómo aprende una máquina', 'Usos en la vida diaria', 'Ética y responsabilidad'], cmp: ['Ventajas', 'Riesgos'] } },
+    { id: 'politica', name: 'Política', estilo: 'Pleno parlamentario', layout: 'left', cover: 'dark',
+      head: 'Georgia', body: 'Arial', hb: true, hi: false,
+      c: { bg: 'F5F6FA', panel: 'FFFFFF', ink: '1A2340', soft: '4A5270', accent: 'B42334', accent2: 'C9A227', on: 'FFFFFF', cbg: '1B2A4A', cink: 'F4F1EA', csoft: 'C9D0E3', caccent: 'E8C35A' },
+      st: ['capitolio', 'mazo', 'papeleta'],
+      sample: { titulo: 'La democracia y el voto', subtitulo: 'Cómo elegimos a quienes nos gobiernan', idx: ['¿Qué es la democracia?', 'Los poderes del Estado', 'El voto y las elecciones', 'Participación ciudadana'], cmp: ['Democracia', 'Dictadura'] } },
+    { id: 'ingles', name: 'Inglés', estilo: 'Bocadillos de diálogo', layout: 'left', cover: 'light',
+      head: 'Trebuchet MS', body: 'Verdana', hb: true, hi: false,
+      c: { bg: 'FBF8F3', panel: 'FFFFFF', ink: '1E2A3A', soft: '4A5568', accent: 'B83250', accent2: '0E7490', on: 'FFFFFF', cbg: 'FFF4E6', cink: '1E2A3A', csoft: '4A5568', caccent: 'B83250' },
+      st: ['bocadillo', 'abc', 'diccionario'],
+      sample: { titulo: 'My Daily Routine', subtitulo: 'Talking about habits with the present simple', idx: ['Key vocabulary', 'The present simple', 'My daily routine', "Let's practice!"], cmp: ['Weekdays', 'Weekends'] } }
   ];
 
   THEMES.forEach(t => { t.st = t.st.concat(EXTRA[t.id], EXTRA2[t.id], EXTRA3[t.id]); t.pal = PAL[t.id]; });
@@ -470,6 +560,20 @@
       }
       const hex = (x, y) => '<path d="M' + x + ' ' + (y - 60) + 'l52 30v60l-52 30-52-30v-60z" fill="none" stroke="#' + c.accent + '" stroke-opacity="0.16" stroke-width="4"/>';
       return R(0, 0, 1920, 1080, c.bg) + hex(1760, 960) + hex(1864, 900) + hex(1864, 1020) + hex(1656, 1020);
+    },
+    politica(t, v) {
+      const c = t.c;
+      const seats = (cx, cy, r0, rows, step, dot, cols, op) => { let o = ''; for (let k = 0; k < rows; k++) { const r = r0 + k * step, n = Math.max(3, Math.round(r / (dot * 1.25))); for (let i = 0; i < n; i++) { const f = i / (n - 1), a = Math.PI + f * Math.PI; o += '<circle cx="' + (cx + r * Math.cos(a)).toFixed(1) + '" cy="' + (cy + r * Math.sin(a)).toFixed(1) + '" r="' + dot + '" fill="#' + cols[f < 0.4 ? 0 : f < 0.62 ? 1 : 2] + '" fill-opacity="' + op + '"/>'; } } return o; };
+      if (v === 'cover') return R(0, 0, 1920, 1080, c.cbg) + seats(1500, 1000, 240, 6, 64, 15, ['B42334', 'E8C35A', '6E8BD8'], 0.55) + R(0, 1024, 1920, 14, c.caccent) + R(0, 1038, 1920, 42, 'B42334');
+      return R(0, 0, 1920, 1080, c.bg) + R(0, 0, 1920, 18, c.ink) + R(0, 18, 1920, 6, c.accent) + seats(1800, 1080, 90, 4, 46, 10, [c.ink, c.ink, c.ink], 0.08);
+    },
+    ingles(t, v) {
+      const c = t.c, p = t.pal;
+      const bub = (x, y, w, h, col, op, tail) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h * 0.22).toFixed(0) + '" fill="#' + col + '" fill-opacity="' + op + '"/>' +
+        '<path d="M' + (x + w * tail) + ' ' + (y + h - 2) + 'l' + (-h * 0.18).toFixed(0) + ' ' + (h * 0.3).toFixed(0) + 'l' + (h * 0.4).toFixed(0) + ' ' + (-h * 0.3).toFixed(0) + 'z" fill="#' + col + '" fill-opacity="' + op + '"/>';
+      if (v === 'cover') return R(0, 0, 1920, 1080, c.cbg) + '<text x="1560" y="1000" text-anchor="middle" font-family="Georgia, serif" font-size="560" font-weight="700" fill="#' + c.cink + '" fill-opacity="0.05">Aa</text>' +
+        bub(1240, 120, 540, 300, p[0], 0.16, 0.3) + bub(1360, 520, 460, 250, p[1], 0.16, 0.7) + bub(1120, 830, 300, 150, p[2], 0.18, 0.4) + R(0, 0, 1920, 14, p[0]);
+      return R(0, 0, 1920, 1080, c.bg) + bub(1700, 40, 180, 100, p[0], 0.12, 0.3) + bub(1740, 900, 150, 84, p[1], 0.12, 0.6) + R(0, 1066, 1920, 14, p[0]);
     },
     stickers(t, v, u) {
       return '<defs><pattern id="k' + u + '" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="24" cy="24" r="2.4" fill="#DDD6C8"/></pattern></defs>' +
@@ -640,7 +744,7 @@
         T({ x: 100, y: 900, w: 880, h: 48, text: sub2, size: 32, color: softB })
       ]);
       if (th.kind === 'pack') {
-        const spots = [[1150, 90, 190], [1400, 90, 190], [1650, 90, 190], [1100, 400, 170], [1300, 400, 170], [1500, 400, 170], [1700, 400, 170], [1150, 700, 190], [1400, 700, 190], [1650, 700, 190]];
+        const spots = [[1100, 90, 170], [1300, 90, 170], [1500, 90, 170], [1700, 90, 170], [1100, 400, 170], [1300, 400, 170], [1500, 400, 170], [1700, 400, 170], [1100, 700, 170], [1300, 700, 170], [1500, 700, 170], [1700, 700, 170]];
         st.forEach((nm, i) => els.push(stk(nm, spots[i][0], spots[i][1], spots[i][2], pro ? 0 : (i % 2 ? 9 : -9))));
       } else if (pro) els.push(stk(st[0], 1310, 350, 380, -6));
       else {
@@ -657,7 +761,7 @@
         T({ x: 340, y: 814, w: 1240, h: 44, text: sub2, size: 32, color: c.soft, align: 'center' })
       ]);
       if (th.kind === 'pack') {
-        const spots = [[70, 70], [70, 330], [70, 590], [80, 840], [1690, 70], [1700, 330], [1690, 590], [1700, 840], [470, 20], [1290, 20]];
+        const spots = [[70, 70], [70, 330], [70, 590], [80, 840], [1690, 70], [1700, 330], [1690, 590], [1700, 840], [470, 20], [1290, 20], [470, 940], [1290, 940]];
         st.forEach((nm, i) => els.push(stk(nm, spots[i][0], spots[i][1], i > 7 ? 130 : (pro ? 140 : 170), pro ? 0 : (i % 2 ? 9 : -9))));
       } else if (pro) els.push(stk(st[0], 150, 90, 200, -8), stk(st[1], 1570, 740, 180, 8));
       else {
@@ -676,7 +780,7 @@
         T({ x: tx, y: 900, w: tw, h: 48, text: sub2, size: 32, color: soft, align: al })
       ]);
       if (th.kind === 'pack') {
-        const spots = [[70, 70], [70, 330], [70, 590], [80, 840], [1670, 70], [1680, 330], [1670, 590], [1680, 840], [470, 30], [1290, 30]];
+        const spots = [[70, 70], [70, 330], [70, 590], [80, 840], [1670, 70], [1680, 330], [1670, 590], [1680, 840], [470, 30], [1290, 30], [470, 950], [1290, 950]];
         const s = pro ? 140 : 170;
         st.forEach((nm, i) => els.push(stk(nm, spots[i][0], spots[i][1], i > 7 ? 130 : s, pro ? 0 : (i % 2 ? 9 : -9))));
       } else if (pro) {

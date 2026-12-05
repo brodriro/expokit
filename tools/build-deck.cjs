@@ -44,7 +44,7 @@ ${[['pergamino', 1180, 150, 250, -10], ['adn', 1470, 110, 230, 8], ['libro', 168
 <div style="position:absolute;left:128px;top:0;width:960px;height:1080px;display:flex;flex-direction:column;justify-content:center">
 <p class="eyebrow">ExpoKit · Exposiciones de secundaria</p>
 <h1 class="titulo">ExpoKit: plantillas escolares con stickers</h1>
-<p class="lead">10 temas con 3 estilos y 3 diseños cada uno, más una biblioteca con todos los stickers. Elige, personaliza con tu nombre y descarga en PowerPoint.</p>
+<p class="lead">12 temas con 3 estilos y 3 diseños cada uno, más una biblioteca con todos los stickers. Elige, personaliza con tu nombre y descarga en PowerPoint.</p>
 </div>
 <aside>Este deck es la vista previa de ExpoKit: una portada de muestra por tema. Las plantillas completas (9 diapositivas cada una) se descargan como .pptx desde la web de ExpoKit.</aside>
 </section>`;
@@ -52,7 +52,7 @@ ${[['pergamino', 1180, 150, 250, -10], ['adn', 1470, 110, 230, 8], ['libro', 168
 slides['como-usar'] = `<section id="como-usar">
 <h2 class="titulo-2">Cómo usar ExpoKit</h2>
 <div class="pasos">
-<div class="paso"><p class="num">1</p><h3>Elige tu tema</h3><p class="txt">Diez temas, tres estilos (divertido, colorido o profesional) y tres diseños (clásico, banda lateral o tarjeta): Historia, Economía, Biología, Ciencias Sociales, Literatura, Religión, Negocios, Matemáticas, Física y Química, y Tecnología.</p></div>
+<div class="paso"><p class="num">1</p><h3>Elige tu tema</h3><p class="txt">Doce temas, tres estilos (divertido, colorido o profesional) y tres diseños (clásico, banda lateral o tarjeta): Historia, Economía, Biología, Ciencias Sociales, Literatura, Religión, Negocios, Matemáticas, Física y Química, Tecnología, Política e Inglés.</p></div>
 <div class="paso"><p class="num">2</p><h3>Personaliza</h3><p class="txt">Escribe el título, el subtítulo, tu nombre, el curso, el colegio y la fecha. La vista previa se actualiza al instante.</p></div>
 <div class="paso"><p class="num">3</p><h3>Descarga el .pptx</h3><p class="txt">Ábrelo en PowerPoint, Google Slides o Canva y reemplaza los textos de ejemplo por tu contenido.</p></div>
 </div>
@@ -110,7 +110,7 @@ const deck = {
   cover: 'cover',
   sections: {
     s1: { description: 'Qué es ExpoKit, cómo usarlo y sus tres estilos', start: 'cover' },
-    s2: { description: 'Una portada de muestra por cada uno de los 10 temas y la biblioteca de stickers', start: 't-historia' },
+    s2: { description: 'Una portada de muestra por cada uno de los 12 temas y la biblioteca de stickers', start: 't-historia' },
     s3: { description: 'Qué incluye cada plantilla y dónde descargarla', start: 'estructura' }
   },
   faces: {},

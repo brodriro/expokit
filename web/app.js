@@ -5,9 +5,9 @@
   const TOPIC = ['titulo', 'subtitulo', 'idx0', 'idx1', 'idx2', 'idx3', 'cmp0', 'cmp1'];
   /* Color de cada materia en el horario (solo interfaz). Todos llevan texto blanco con contraste AA,
      salvo la biblioteca, que es amarilla con tinta. */
-  const HC = { historia: 'A1452A', economia: '1E4E8C', biologia: '2F7A4A', sociales: '0E7C86', literatura: '8E2A5A', religion: '7A5A12', negocios: 'B4461A', matematicas: '2F55D4', ciencias: '5B3FC4', tecnologia: '3A4A63', stickers: 'F2B705' };
+  const HC = { historia: 'A1452A', economia: '1E4E8C', biologia: '2F7A4A', sociales: '0E7C86', literatura: '8E2A5A', religion: '7A5A12', negocios: 'B4461A', matematicas: '2F55D4', ciencias: '5B3FC4', tecnologia: '3A4A63', politica: '9B1C31', ingles: 'BE185D', stickers: 'F2B705' };
   const INK = { stickers: '1B2340' };
-  const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'];
+  const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
   const POR_FILA = DIAS.length;
   const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
