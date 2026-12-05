@@ -26,6 +26,8 @@
   "t-matematicas",
   "t-ciencias",
   "t-tecnologia",
+  "t-politica",
+  "t-ingles",
   "t-stickers",
   "estructura",
   "cierre"
@@ -37,7 +39,7 @@
    "start": "cover"
   },
   "s2": {
-   "description": "Una portada de muestra por cada uno de los 10 temas y la biblioteca de stickers",
+   "description": "Una portada de muestra por cada uno de los 12 temas y la biblioteca de stickers",
    "start": "t-historia"
   },
   "s3": {
