@@ -1,0 +1,50 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-04T23:01:42Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "ExpoKit — Plantillas escolares",
+ "order": [
+  "cover",
+  "como-usar",
+  "estilos",
+  "t-historia",
+  "t-economia",
+  "t-biologia",
+  "t-sociales",
+  "t-literatura",
+  "t-religion",
+  "t-negocios",
+  "t-matematicas",
+  "t-ciencias",
+  "t-tecnologia",
+  "t-stickers",
+  "estructura",
+  "cierre"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Qué es ExpoKit, cómo usarlo y sus tres estilos",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Una portada de muestra por cada uno de los 10 temas y la biblioteca de stickers",
+   "start": "t-historia"
+  },
+  "s3": {
+   "description": "Qué incluye cada plantilla y dónde descargarla",
+   "start": "estructura"
+  }
+ },
+ "faces": {},
+ "designSystems": []
+}

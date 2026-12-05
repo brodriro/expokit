@@ -1,0 +1,6 @@
+web/_vendor/
+.claude/settings.local.json
+node_modules/
+*.pptx
+Thumbs.db
+.DS_Store

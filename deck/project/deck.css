@@ -1,0 +1,22 @@
+section{padding:128px;background:#F7F4EE;color:#1F2433;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box}
+section.tema{padding:0}
+section.oscuro{background:#1B2340;color:#F6F1E7}
+.eyebrow{font-size:26px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#B5432F;margin:0 0 28px}
+.oscuro .eyebrow{color:#FFC857}
+.titulo{font-family:Georgia,'Times New Roman',serif;font-size:104px;line-height:1.04;margin:0;font-weight:700;color:#F6F1E7}
+.titulo-2{font-family:Georgia,'Times New Roman',serif;font-size:72px;line-height:1.08;margin:0 0 56px;font-weight:700;color:#1B2340}
+.lead{font-size:36px;line-height:1.4;color:#C9D0E6;margin:40px 0 0}
+.pasos{display:flex;gap:40px}
+.paso{flex:1;background:#FFFFFF;border-radius:28px;padding:48px;border:3px solid #E6DED0}
+.paso .num{width:88px;height:88px;border-radius:50%;background:#1B2340;color:#FFC857;font-size:44px;line-height:88px;text-align:center;font-weight:700;margin:0 0 32px;font-family:Georgia,serif}
+.paso h3{font-family:Georgia,'Times New Roman',serif;font-size:44px;line-height:1.1;margin:0 0 16px;color:#1B2340}
+.paso .txt{font-size:30px;line-height:1.4;margin:0;color:#4A5068}
+.nota{font-size:28px;line-height:1.4;color:#4A5068;margin:48px 0 0}
+.grid8{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.tile{background:#FFFFFF;border-radius:22px;padding:32px 36px;border:3px solid #E6DED0}
+.tile .n{font-family:Georgia,serif;font-size:56px;line-height:1;font-weight:700;color:#B5432F;margin:0 0 16px}
+.tile h3{font-size:34px;line-height:1.15;margin:0 0 10px;color:#1B2340;font-family:Georgia,'Times New Roman',serif}
+.tile .txt{font-size:24px;color:#4A5068;margin:0;line-height:1.35}
+.cta{font-size:40px;line-height:1.35;color:#F6F1E7;margin:40px 0 0}
+.cta a{color:#FFC857}
+.fuentes{font-size:28px;line-height:1.45;color:#C9D0E6;margin:56px 0 0}

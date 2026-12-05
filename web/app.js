@@ -1,0 +1,271 @@
+{
+  const K = window.KIT;
+  const $ = id => document.getElementById(id);
+  const PERSONAL = ['nombre', 'curso', 'colegio', 'fecha'];
+  const TOPIC = ['titulo', 'subtitulo', 'idx0', 'idx1', 'idx2', 'idx3', 'cmp0', 'cmp1'];
+  const FIELDS = TOPIC.concat(PERSONAL);
+  let theme = K.THEMES[0], style = 'colorido', cur = 0, edited = {};
+  let info = { nombre: '', curso: '', colegio: '', fecha: '' };
+  try {
+    const s = JSON.parse(localStorage.getItem('kit-datos') || 'null');
+    if (s) { info = Object.assign(info, s.info || {}); edited = s.edited || {}; if (K.STYLES.some(x => x.id === s.style)) style = s.style; }
+  } catch (e) { /* sin almacenamiento */ }
+  const save = () => { try { localStorage.setItem('kit-datos', JSON.stringify({ info, edited, style })); } catch (e) { /* nada */ } };
+
+  /* Datos efectivos. Título, subtítulo, índice y comparación: lo que escribió la alumna;
+     si no escribió nada, el ejemplo del tema; y si ya cambió el título, textos genéricos
+     para que no quede el índice del tema de ejemplo. */
+  const sampleOf = (th, f) => {
+    const d = K.defaults(th);
+    if (f.startsWith('idx')) return d.idx[+f[3]];
+    if (f.startsWith('cmp')) return d.cmp[+f[3]];
+    return d[f];
+  };
+  const genericOf = f => f === 'subtitulo' ? 'Escribe aquí tu subtítulo' : f.startsWith('idx') ? K.GENERIC.idx[+f[3]] : K.GENERIC.cmp[+f[3]];
+  const valueOf = (th, f) => {
+    const v = (info[f] || '').trim();
+    if (edited[f] && v) return v;
+    const newTopic = edited.titulo && (info.titulo || '').trim();
+    if (newTopic && f !== 'titulo') return genericOf(f);
+    return sampleOf(th, f);
+  };
+  const data = th => {
+    const d = K.defaults(th);
+    const o = {};
+    ['titulo', 'subtitulo'].forEach(f => { o[f] = valueOf(th, f); });
+    PERSONAL.forEach(f => { o[f] = (info[f] || '').trim() || d[f]; });
+    o.idx = [0, 1, 2, 3].map(i => valueOf(th, 'idx' + i));
+    o.cmp = [0, 1].map(i => valueOf(th, 'cmp' + i));
+    return o;
+  };
+
+  /* Diapositiva escalada dentro de un marco 16:9 */
+  const ro = new ResizeObserver(es => es.forEach(e => { const sl = e.target.firstElementChild; if (sl) sl.style.transform = 'scale(' + (e.target.clientWidth / 1920) + ')'; }));
+  let n = 0;
+  function paint(frame, th, slide) {
+    frame.innerHTML = '<div class="sl" style="background:#' + (slide.bg === 'cover' ? th.c.cbg : th.c.bg) + '">' + K.slideInner(th, slide, 'u' + (n++), style) + '</div>';
+    frame.firstElementChild.style.transform = 'scale(' + (frame.clientWidth / 1920) + ')';
+    ro.observe(frame);
+  }
+
+  /* Tira de temas */
+  const temas = $('temas');
+  temas.innerHTML = K.THEMES.map(th => '<button class="tema" type="button" data-id="' + th.id + '" aria-pressed="false"><div class="frame" aria-hidden="true"></div><b>' + K.esc(th.name) + '</b><span>' + K.esc(th.estilo) + '</span></button>').join('');
+  function paintThemes() {
+    temas.querySelectorAll('.tema').forEach(b => {
+      const th = K.THEMES.find(t => t.id === b.dataset.id);
+      const d = data(th);
+      paint(b.querySelector('.frame'), th, K.build(th, Object.assign({}, d, { titulo: th.sample.titulo, subtitulo: th.sample.subtitulo }), style)[0]);
+    });
+  }
+  temas.addEventListener('click', e => { const b = e.target.closest('.tema'); if (b) select(b.dataset.id, true); });
+
+  /* Vista previa grande + miniaturas */
+  const thumbs = $('thumbs');
+  let thumbKey = '';
+  function makeThumbs(slides) {
+    const key = slides.map(s => s.name).join('|');
+    if (key === thumbKey) return;
+    thumbKey = key;
+    thumbs.innerHTML = slides.map((s, i) => '<button class="th" type="button" data-i="' + i + '" aria-label="Ver diapositiva ' + (i + 1) + ': ' + K.esc(s.name) + '"><div class="frame" aria-hidden="true"></div><small>' + (i + 1) + '. ' + K.esc(s.name) + '</small></button>').join('');
+  }
+  let total = K.SLIDE_NAMES.length;
+  thumbs.addEventListener('click', e => { const b = e.target.closest('.th'); if (b) { cur = +b.dataset.i; render(); } });
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input')) return;
+    if (e.key === 'ArrowRight') { cur = Math.min(total - 1, cur + 1); render(); }
+    if (e.key === 'ArrowLeft') { cur = Math.max(0, cur - 1); render(); }
+  });
+
+  function render() {
+    const slides = K.build(theme, data(theme), style);
+    total = slides.length;
+    if (cur >= total) cur = 0;
+    makeThumbs(slides);
+    paint($('big'), theme, slides[cur]);
+    $('big').setAttribute('aria-label', 'Diapositiva ' + (cur + 1) + ': ' + slides[cur].name);
+    thumbs.querySelectorAll('.th').forEach((b, i) => { paint(b.querySelector('.frame'), theme, slides[i]); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+  }
+
+  function fillForm() {
+    TOPIC.forEach(f => { $('f-' + f).value = valueOf(theme, f); });
+    PERSONAL.forEach(f => { $('f-' + f).value = info[f] || ''; });
+    $('f-colegio').placeholder = 'Nombre del colegio';
+  }
+
+  /* Selector de estilo */
+  const estilos = $('estilos');
+  estilos.innerHTML = K.STYLES.map(s => '<button type="button" class="est" data-s="' + s.id + '" aria-pressed="false"><b>' + K.esc(s.name) + '</b><span>' + K.esc(s.desc) + '</span></button>').join('');
+  estilos.addEventListener('click', e => {
+    const b = e.target.closest('.est');
+    if (!b || b.dataset.s === style) return;
+    style = b.dataset.s; save(); markStyle(); paintThemes(); render(); setHash();
+  });
+  function markStyle() { estilos.querySelectorAll('.est').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === style ? 'true' : 'false')); }
+  function setHash() { const h = '#' + theme.id + '-' + style; if (location.hash !== h) history.replaceState(null, '', h); }
+
+  function select(id, push) {
+    theme = K.THEMES.find(t => t.id === id) || K.THEMES[0];
+    document.documentElement.style.setProperty('--acc', '#' + theme.c.accent);
+    temas.querySelectorAll('.tema').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === theme.id ? 'true' : 'false'));
+    $('pTitulo').textContent = 'Personaliza: ' + theme.name;
+    $('ficha').innerHTML = [
+      ['Diseño', theme.estilo], ['Títulos', theme.head + (theme.head === 'Trebuchet MS' ? '' : ' (Trebuchet MS en Divertido)')], ['Texto', theme.body],
+      ['Diapositivas', String(K.build(theme, {}, style).length)],
+      ['Stickers', theme.kind === 'pack' ? String(K.THEMES.filter(t => !t.kind).reduce((a, t) => a + t.st.length, 1)) : String(theme.st.length + 1)]
+    ].map(r => '<li><span>' + r[0] + '</span><span>' + K.esc(r[1]) + '</span></li>').join('');
+    document.querySelectorAll('.solo-tema').forEach(el => { el.hidden = theme.kind === 'pack'; });
+    $('stks').innerHTML = theme.st.concat('chispa').map((s, i) => '<div title="' + K.esc(K.LABEL[s]) + '">' + K.sticker(s, 'pk' + i, 56) + '</div>').join('');
+    fillForm();
+    render();
+    if (push) setHash();
+  }
+
+  /* Formulario */
+  let t;
+  $('form').addEventListener('input', e => {
+    const f = e.target.name;
+    if (!f) return;
+    info[f] = e.target.value;
+    if (TOPIC.includes(f)) edited[f] = true;
+    save();
+    clearTimeout(t);
+    t = setTimeout(() => {
+      if (f === 'titulo') TOPIC.filter(k => k !== 'titulo' && !edited[k]).forEach(k => { $('f-' + k).value = valueOf(theme, k); });
+      render();
+      if (PERSONAL.includes(f)) paintThemes();
+    }, 160);
+  });
+  $('reset').addEventListener('click', () => {
+    edited = {}; TOPIC.forEach(f => { info[f] = ''; }); save(); fillForm(); render();
+    $('estado').textContent = 'Título, subtítulo, índice y comparación vuelven al ejemplo del tema.';
+  });
+
+  /* ---------- Exportar a PowerPoint ---------- */
+  const PX = 144;
+  /* Carga PptxGenJS probando varios CDN permitidos, uno tras otro. */
+  const LIBS = [
+    'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js',
+    'https://unpkg.com/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'
+  ];
+  let libP = null;
+  function loadLib() {
+    if (window.PptxGenJS) return Promise.resolve();
+    if (libP) return libP;
+    libP = (async () => {
+      for (const src of LIBS) {
+        try {
+          await new Promise((res, rej) => {
+            const s = document.createElement('script');
+            s.src = src; s.async = true; s.onload = res; s.onerror = () => { s.remove(); rej(new Error(src)); };
+            document.head.appendChild(s);
+          });
+          if (window.PptxGenJS) return;
+        } catch (e) { /* probar el siguiente */ }
+      }
+      libP = null;
+      throw new Error('no se pudo cargar el generador de PowerPoint. Revisa tu conexión e inténtalo de nuevo');
+    })();
+    return libP;
+  }
+  loadLib().catch(() => {});
+  function raster(svg, w, h, type) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => {
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const g = cv.getContext('2d');
+        g.drawImage(img, 0, 0, w, h);
+        res(cv.toDataURL(type, 0.92).replace(/^data:/, ''));
+      };
+      img.onerror = () => rej(new Error('No se pudo dibujar una imagen.'));
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    });
+  }
+
+  async function makePptx(th, d) {
+    const pptx = new window.PptxGenJS();
+    pptx.layout = 'LAYOUT_WIDE';
+    pptx.author = d.nombre || '';
+    pptx.title = d.titulo || th.name;
+    pptx.subject = th.name;
+    const bgs = {
+      cover: await raster(K.bgSVG(th, 'cover', 'xc', style), 1920, 1080, 'image/jpeg'),
+      content: await raster(K.bgSVG(th, 'content', 'xd', style), 1920, 1080, 'image/jpeg')
+    };
+    const stc = {};
+    for (const s of K.build(th, d, style)) {
+      const sl = pptx.addSlide();
+      sl.background = { data: bgs[s.bg] };
+      for (const e of s.els) {
+        const box = { x: e.x / PX, y: e.y / PX, w: (e.w || e.s) / PX, h: (e.h || e.s) / PX };
+        if (e.t === 'rect' || e.t === 'ellipse') {
+          const shape = e.t === 'ellipse' ? pptx.ShapeType.ellipse : (e.r ? pptx.ShapeType.roundRect : pptx.ShapeType.rect);
+          const o = Object.assign({}, box, { fill: { color: e.fill }, line: e.line ? { color: e.line, width: e.lw * 0.5 } : { type: 'none' } });
+          if (e.r && e.t === 'rect') o.rectRadius = e.r / PX;
+          if (e.rot) o.rotate = e.rot;
+          sl.addShape(shape, o);
+        } else if (e.t === 'sticker') {
+          if (!stc[e.name]) stc[e.name] = await raster(K.sticker(e.name, 'r' + e.name, 480), 480, 480, 'image/png');
+          sl.addImage(Object.assign({}, box, { data: stc[e.name], rotate: e.rot || 0, altText: 'Sticker: ' + K.LABEL[e.name] }));
+        } else {
+          const o = Object.assign({}, box, {
+            fontFace: e.face, fontSize: e.size / 2, color: e.color, bold: !!e.bold, italic: !!e.italic,
+            align: e.align, valign: e.valign, margin: 0, lineSpacingMultiple: e.lh, fit: 'shrink'
+          });
+          if (e.spacing) o.charSpacing = e.spacing;
+          if (e.rot) o.rotate = e.rot;
+          if (e.bullets) sl.addText(e.bullets.map(b => ({ text: b, options: { bullet: { indent: 24 }, paraSpaceAfter: 12, breakLine: true } })), o);
+          else sl.addText(e.text, o);
+        }
+      }
+    }
+    return pptx.write({ outputType: 'blob' });
+  }
+
+  const fileName = d => (d.titulo || theme.name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').toLowerCase().slice(0, 50) + '-' + style + '.pptx';
+  const MSG = { declined: 'Descarga cancelada.', rate_limited: 'Espera un momento y vuelve a intentarlo.', host_unavailable: 'Esta app no puede guardar archivos: abre la página en un navegador o en una computadora.' };
+
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('bajar'), st = $('estado');
+    btn.disabled = true; st.textContent = 'Preparando tu presentación…';
+    try {
+      await loadLib();
+      const d = data(theme);
+      const blob = await makePptx(theme, d);
+      const name = fileName(d);
+      const dl = (window.claude && window.claude.use) ? await window.claude.use('downloads') : null;
+      if (dl) {
+        await dl.save({ filename: name, data: blob });
+        st.textContent = 'Listo: ' + name;
+      } else if (!window.claude) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        st.textContent = 'Listo: ' + name;
+      } else {
+        st.textContent = 'La descarga no está disponible en esta vista.';
+      }
+    } catch (err) {
+      st.textContent = (err && MSG[err.code]) || ('No se pudo descargar' + (err && err.message ? ': ' + err.message : '.'));
+    } finally { btn.disabled = false; }
+  });
+
+  /* Inicio */
+  const fromHash = () => {
+    const [id, s] = (location.hash || '').slice(1).split('-');
+    return { id: K.THEMES.some(t => t.id === id) ? id : null, s: K.STYLES.some(x => x.id === s) ? s : null };
+  };
+  const applyHash = () => {
+    const h = fromHash();
+    if (h.s && h.s !== style) { style = h.s; save(); markStyle(); paintThemes(); }
+    select(h.id || theme.id, false);
+  };
+  window.addEventListener('hashchange', applyHash);
+  const h0 = fromHash();
+  if (h0.s) style = h0.s;
+  markStyle();
+  paintThemes();
+  select(h0.id || K.THEMES[0].id, false);
+}
