@@ -4,13 +4,13 @@
   const PERSONAL = ['nombre', 'curso', 'colegio', 'fecha'];
   const TOPIC = ['titulo', 'subtitulo', 'idx0', 'idx1', 'idx2', 'idx3', 'cmp0', 'cmp1'];
   const FIELDS = TOPIC.concat(PERSONAL);
-  let theme = K.THEMES[0], style = 'colorido', cur = 0, edited = {};
+  let theme = K.THEMES[0], style = 'colorido', design = 'a', cur = 0, edited = {};
   let info = { nombre: '', curso: '', colegio: '', fecha: '' };
   try {
     const s = JSON.parse(localStorage.getItem('kit-datos') || 'null');
-    if (s) { info = Object.assign(info, s.info || {}); edited = s.edited || {}; if (K.STYLES.some(x => x.id === s.style)) style = s.style; }
+    if (s) { info = Object.assign(info, s.info || {}); edited = s.edited || {}; if (K.STYLES.some(x => x.id === s.style)) style = s.style; if (K.DESIGNS.some(x => x.id === s.design)) design = s.design; }
   } catch (e) { /* sin almacenamiento */ }
-  const save = () => { try { localStorage.setItem('kit-datos', JSON.stringify({ info, edited, style })); } catch (e) { /* nada */ } };
+  const save = () => { try { localStorage.setItem('kit-datos', JSON.stringify({ info, edited, style, design })); } catch (e) { /* nada */ } };
 
   /* Datos efectivos. Título, subtítulo, índice y comparación: lo que escribió la alumna;
      si no escribió nada, el ejemplo del tema; y si ya cambió el título, textos genéricos
@@ -43,7 +43,7 @@
   const ro = new ResizeObserver(es => es.forEach(e => { const sl = e.target.firstElementChild; if (sl) sl.style.transform = 'scale(' + (e.target.clientWidth / 1920) + ')'; }));
   let n = 0;
   function paint(frame, th, slide) {
-    frame.innerHTML = '<div class="sl" style="background:#' + (slide.bg === 'cover' ? th.c.cbg : th.c.bg) + '">' + K.slideInner(th, slide, 'u' + (n++), style) + '</div>';
+    frame.innerHTML = '<div class="sl" style="background:#' + (slide.bg === 'cover' ? th.c.cbg : th.c.bg) + '">' + K.slideInner(th, slide, 'u' + (n++), style, design) + '</div>';
     frame.firstElementChild.style.transform = 'scale(' + (frame.clientWidth / 1920) + ')';
     ro.observe(frame);
   }
@@ -55,7 +55,7 @@
     temas.querySelectorAll('.tema').forEach(b => {
       const th = K.THEMES.find(t => t.id === b.dataset.id);
       const d = data(th);
-      paint(b.querySelector('.frame'), th, K.build(th, Object.assign({}, d, { titulo: th.sample.titulo, subtitulo: th.sample.subtitulo }), style)[0]);
+      paint(b.querySelector('.frame'), th, K.build(th, Object.assign({}, d, { titulo: th.sample.titulo, subtitulo: th.sample.subtitulo }), style, design)[0]);
     });
   }
   temas.addEventListener('click', e => { const b = e.target.closest('.tema'); if (b) select(b.dataset.id, true); });
@@ -78,7 +78,7 @@
   });
 
   function render() {
-    const slides = K.build(theme, data(theme), style);
+    const slides = K.build(theme, data(theme), style, design);
     total = slides.length;
     if (cur >= total) cur = 0;
     makeThumbs(slides);
@@ -102,7 +102,16 @@
     style = b.dataset.s; save(); markStyle(); paintThemes(); render(); setHash();
   });
   function markStyle() { estilos.querySelectorAll('.est').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === style ? 'true' : 'false')); }
-  function setHash() { const h = '#' + theme.id + '-' + style; if (location.hash !== h) history.replaceState(null, '', h); }
+  /* Selector de diseño (distribución) */
+  const disenos = $('disenos');
+  disenos.innerHTML = K.DESIGNS.map(s => '<button type="button" class="est" data-d="' + s.id + '" aria-pressed="false"><b>' + K.esc(s.name) + '</b><span>' + K.esc(s.desc) + '</span></button>').join('');
+  disenos.addEventListener('click', e => {
+    const b = e.target.closest('.est');
+    if (!b || b.dataset.d === design) return;
+    design = b.dataset.d; save(); markDesign(); paintThemes(); render(); setHash();
+  });
+  function markDesign() { disenos.querySelectorAll('.est').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === design ? 'true' : 'false')); }
+  function setHash() { const h = '#' + theme.id + '-' + style + '-' + design; if (location.hash !== h) history.replaceState(null, '', h); }
 
   function select(id, push) {
     theme = K.THEMES.find(t => t.id === id) || K.THEMES[0];
@@ -110,8 +119,8 @@
     temas.querySelectorAll('.tema').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === theme.id ? 'true' : 'false'));
     $('pTitulo').textContent = 'Personaliza: ' + theme.name;
     $('ficha').innerHTML = [
-      ['Diseño', theme.estilo], ['Títulos', theme.head + (theme.head === 'Trebuchet MS' ? '' : ' (Trebuchet MS en Divertido)')], ['Texto', theme.body],
-      ['Diapositivas', String(K.build(theme, {}, style).length)],
+      ['Paleta', theme.estilo], ['Diseño', K.DESIGNS.find(x => x.id === design).name], ['Títulos', theme.head + (theme.head === 'Trebuchet MS' ? '' : ' (Trebuchet MS en Divertido)')], ['Texto', theme.body],
+      ['Diapositivas', String(K.build(theme, {}, style, design).length)],
       ['Stickers', theme.kind === 'pack' ? String(K.THEMES.filter(t => !t.kind).reduce((a, t) => a + t.st.length, 1)) : String(theme.st.length + 1)]
     ].map(r => '<li><span>' + r[0] + '</span><span>' + K.esc(r[1]) + '</span></li>').join('');
     document.querySelectorAll('.solo-tema').forEach(el => { el.hidden = theme.kind === 'pack'; });
@@ -191,11 +200,11 @@
     pptx.title = d.titulo || th.name;
     pptx.subject = th.name;
     const bgs = {
-      cover: await raster(K.bgSVG(th, 'cover', 'xc', style), 1920, 1080, 'image/jpeg'),
-      content: await raster(K.bgSVG(th, 'content', 'xd', style), 1920, 1080, 'image/jpeg')
+      cover: await raster(K.bgSVG(th, 'cover', 'xc', style, design), 1920, 1080, 'image/jpeg'),
+      content: await raster(K.bgSVG(th, 'content', 'xd', style, design), 1920, 1080, 'image/jpeg')
     };
     const stc = {};
-    for (const s of K.build(th, d, style)) {
+    for (const s of K.build(th, d, style, design)) {
       const sl = pptx.addSlide();
       sl.background = { data: bgs[s.bg] };
       for (const e of s.els) {
@@ -224,7 +233,7 @@
     return pptx.write({ outputType: 'blob' });
   }
 
-  const fileName = d => (d.titulo || theme.name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').toLowerCase().slice(0, 50) + '-' + style + '.pptx';
+  const fileName = d => (d.titulo || theme.name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').toLowerCase().slice(0, 50) + '-' + style + '-' + K.DESIGNS.find(x => x.id === design).name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-') + '.pptx';
   const MSG = { declined: 'Descarga cancelada.', rate_limited: 'Espera un momento y vuelve a intentarlo.', host_unavailable: 'Esta app no puede guardar archivos: abre la página en un navegador o en una computadora.' };
 
   $('form').addEventListener('submit', async e => {
@@ -254,18 +263,23 @@
 
   /* Inicio */
   const fromHash = () => {
-    const [id, s] = (location.hash || '').slice(1).split('-');
-    return { id: K.THEMES.some(t => t.id === id) ? id : null, s: K.STYLES.some(x => x.id === s) ? s : null };
+    const [id, s, d] = (location.hash || '').slice(1).split('-');
+    return { id: K.THEMES.some(t => t.id === id) ? id : null, s: K.STYLES.some(x => x.id === s) ? s : null, d: K.DESIGNS.some(x => x.id === d) ? d : null };
   };
   const applyHash = () => {
     const h = fromHash();
-    if (h.s && h.s !== style) { style = h.s; save(); markStyle(); paintThemes(); }
+    const ch = (h.s && h.s !== style) || (h.d && h.d !== design);
+    if (h.s) style = h.s;
+    if (h.d) design = h.d;
+    if (ch) { save(); markStyle(); markDesign(); paintThemes(); }
     select(h.id || theme.id, false);
   };
   window.addEventListener('hashchange', applyHash);
   const h0 = fromHash();
   if (h0.s) style = h0.s;
+  if (h0.d) design = h0.d;
   markStyle();
+  markDesign();
   paintThemes();
   select(h0.id || K.THEMES[0].id, false);
 }

@@ -44,7 +44,7 @@ ${[['pergamino', 1180, 150, 250, -10], ['adn', 1470, 110, 230, 8], ['libro', 168
 <div style="position:absolute;left:128px;top:0;width:960px;height:1080px;display:flex;flex-direction:column;justify-content:center">
 <p class="eyebrow">ExpoKit · Exposiciones de secundaria</p>
 <h1 class="titulo">ExpoKit: plantillas escolares con stickers</h1>
-<p class="lead">10 temas con 3 estilos cada uno, más una biblioteca con todos los stickers. Elige, personaliza con tu nombre y descarga en PowerPoint.</p>
+<p class="lead">10 temas con 3 estilos y 3 diseños cada uno, más una biblioteca con todos los stickers. Elige, personaliza con tu nombre y descarga en PowerPoint.</p>
 </div>
 <aside>Este deck es la vista previa de ExpoKit: una portada de muestra por tema. Las plantillas completas (10 diapositivas cada una) se descargan como .pptx desde la web de ExpoKit.</aside>
 </section>`;
@@ -52,7 +52,7 @@ ${[['pergamino', 1180, 150, 250, -10], ['adn', 1470, 110, 230, 8], ['libro', 168
 slides['como-usar'] = `<section id="como-usar">
 <h2 class="titulo-2">Cómo usar ExpoKit</h2>
 <div class="pasos">
-<div class="paso"><p class="num">1</p><h3>Elige tu tema</h3><p class="txt">Diez temas y tres estilos (divertido, colorido o profesional): Historia, Economía, Biología, Ciencias Sociales, Literatura, Religión, Negocios, Matemáticas, Física y Química, y Tecnología.</p></div>
+<div class="paso"><p class="num">1</p><h3>Elige tu tema</h3><p class="txt">Diez temas, tres estilos (divertido, colorido o profesional) y tres diseños (clásico, banda lateral o tarjeta): Historia, Economía, Biología, Ciencias Sociales, Literatura, Religión, Negocios, Matemáticas, Física y Química, y Tecnología.</p></div>
 <div class="paso"><p class="num">2</p><h3>Personaliza</h3><p class="txt">Escribe el título, el subtítulo, tu nombre, el curso, el colegio y la fecha. La vista previa se actualiza al instante.</p></div>
 <div class="paso"><p class="num">3</p><h3>Descarga el .pptx</h3><p class="txt">Ábrelo en PowerPoint, Google Slides o Canva y reemplaza los textos de ejemplo por tu contenido.</p></div>
 </div>
@@ -60,23 +60,24 @@ slides['como-usar'] = `<section id="como-usar">
 </section>`;
 
 slides.estilos = `<section id="estilos">
-<h2 class="titulo-2">Tres estilos para cada tema</h2>
+<h2 class="titulo-2">Tres estilos y tres diseños para cada tema</h2>
 <div class="pasos">
 <div class="paso"><div style="height:150px;position:relative">${stk('chispa', 'es0', 0, 0, 140, -10)}${stk('corona', 'es1', 150, 10, 130, 8)}</div><h3>Divertido</h3><p class="txt">Confeti en los bordes, tarjetas un poco inclinadas, etiquetas de colores y más stickers.</p></div>
 <div class="paso"><div style="height:150px;position:relative">${stk('operaciones', 'es2', 0, 0, 140, -6)}${stk('arcoiris', 'es3', 150, 10, 130, 6)}</div><h3>Colorido</h3><p class="txt">Cada parte de la exposición con su propio color: índice, tarjetas, línea de tiempo y comparación.</p></div>
 <div class="paso"><div style="height:150px;position:relative">${stk('maletin', 'es4', 0, 10, 130, 0)}</div><h3>Profesional</h3><p class="txt">Sobrio y ordenado, con pocos stickers y más pequeños. Ideal para exposiciones formales.</p></div>
 </div>
-<p class="nota">En las portadas siguientes cada tema aparece en uno de los tres estilos. En la web puedes ver cualquier combinación.</p>
+<p class="nota">Además, cada tema tiene 3 diseños de página: Clásico, Banda lateral (título en una franja de color) y Tarjeta (contenido sobre una tarjeta). Son 9 combinaciones por tema; las portadas siguientes muestran algunas.</p>
 </section>`;
 const order = ['cover', 'como-usar', 'estilos'];
 KIT.THEMES.forEach((th, i) => {
   const id = 't-' + th.id;
   const sty = ['divertido', 'colorido', 'profesional'][i % 3];
-  const s = KIT.build(th, { nombre: 'Tu nombre', curso: '3.º de secundaria', colegio: 'Nombre del colegio', fecha: '2026' }, sty)[0];
+  const des = ['a', 'b', 'c'][(i + Math.floor(i / 3)) % 3], desName = KIT.DESIGNS.find(d => d.id === des).name;
+  const s = KIT.build(th, { nombre: 'Tu nombre', curso: '3.º de secundaria', colegio: 'Nombre del colegio', fecha: '2026' }, sty, des)[0];
   const bg = th.cover === 'dark' ? th.c.cbg : th.c.bg;
   slides[id] = `<section id="${id}" class="tema" style="background:#${bg}"${i < KIT.THEMES.length - 1 ? ' data-transition="fade"' : ''}>
-${KIT.slideInner(th, s, 'z' + th.id.slice(0, 4), sty)}
-<aside>${esc(`Tema ${i + 1} de ${KIT.THEMES.length}: ${th.name}, mostrado en estilo ${sty}. También disponible en los otros dos estilos. Diseño: ${th.estilo}. Fuentes: ${th.head} (títulos) y ${th.body} (texto). Stickers: ${th.st.map(n => KIT.LABEL[n]).join(', ')}.`)}</aside>
+${KIT.slideInner(th, s, 'z' + th.id.slice(0, 4), sty, des)}
+<aside>${esc(`Tema ${i + 1} de ${KIT.THEMES.length}: ${th.name}, mostrado en estilo ${sty} con el diseño «${desName}». Se puede combinar con cualquiera de los 3 estilos y los 3 diseños. Paleta: ${th.estilo}. Fuentes: ${th.head} (títulos) y ${th.body} (texto). Stickers: ${th.st.map(n => KIT.LABEL[n]).join(', ')}.`)}</aside>
 </section>`;
   order.push(id);
 });

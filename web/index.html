@@ -34,7 +34,8 @@ header p{margin:8px 0 0;color:var(--soft);max-width:62ch;font-size:17px}
 .mesa{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;margin-top:8px}
 .big{border-radius:14px;box-shadow:0 10px 30px rgba(20,24,40,.16)}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.estilos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;max-width:760px}
+.estilos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px;max-width:760px}
+.grp{margin:18px 0 0;font-weight:700;font-size:14px;color:var(--soft)}
 .est{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:10px 14px;min-height:44px}
 .est b{display:block;font:600 17px Fredoka,sans-serif}
 .est span{display:block;font-size:13px;color:var(--soft);line-height:1.3}
@@ -79,8 +80,11 @@ footer{color:var(--soft);font-size:14px}
 <body>
 <header class="band"><div class="wrap">
 <h1>ExpoKit</h1>
-<p>Plantillas de exposición para secundaria. Elige un tema y un estilo, escribe tus datos y descarga una presentación de 10 diapositivas lista para PowerPoint, Google Slides o Canva. ¿Solo quieres stickers? Elige «Biblioteca de stickers».</p>
+<p>Plantillas de exposición para secundaria. Elige un tema, un estilo y un diseño, escribe tus datos y descarga una presentación de 10 diapositivas lista para PowerPoint, Google Slides o Canva. ¿Solo quieres stickers? Elige «Biblioteca de stickers».</p>
+<p class="grp">Estilo</p>
 <div class="estilos" id="estilos" role="group" aria-label="Estilo"></div>
+<p class="grp">Diseño</p>
+<div class="estilos" id="disenos" role="group" aria-label="Diseño"></div>
 <div class="temas" id="temas" role="group" aria-label="Temas"></div>
 </div></header>
 
