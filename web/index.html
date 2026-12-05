@@ -5,135 +5,269 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ExpoKit · Plantillas escolares</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
 <style>
-/* VOICE: amable y ordenado, como un estuche escolar bien organizado.
-   IDEA: una mesa de trabajo: eliges una carpeta (tema), la ves en grande y te la llevas.
-   PICTURE: la vista previa real de la diapositiva, grande, con sus stickers.
-   COLOUR and TYPE: fondo claro neutro; el acento cambia con el color del tema elegido. Fredoka + Nunito Sans.
-   LAYOUT: tira de temas arriba; vista previa a la izquierda; panel de personalización y descarga a la derecha. */
-:root{color-scheme:light dark;--bg:light-dark(#F2F4F8,#11131C);--ink:light-dark(#171B2E,#ECEEF5);--soft:light-dark(#555C72,#A9B0C4);--card:light-dark(#FFFFFF,#1A1E2B);--line:light-dark(#DCE0EA,#2A3042);--acc:#2F55D4}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Mundo: el horario escolar pegado en la tapa del cuaderno.
+   Papel cuadriculado claro, tinta azul marino, un bloque de color plano por materia,
+   cinta adhesiva en lo elegido y pasos que se sellan al completarse. */
+:root{
+  color-scheme:light;
+  --papel:#F6F8FC;--linea:#DFE7F4;--hoja:#FFFFFF;--borde:#D5DDEB;
+  --tinta:#1B2340;--suave:#4A5578;--cinta:rgba(255,236,170,.78);
+  --acc:#A1452A;--acc-ink:#FFFFFF;
+  --sombra:0 1px 2px rgba(27,35,64,.08),0 6px 18px rgba(27,35,64,.09);
+  --r:14px;
+  --disp:Fredoka,'Nunito Sans',sans-serif;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito Sans',Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,'Nunito Sans',sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-.wrap{max-width:1320px;margin:0 auto}
-header.band{padding-bottom:8px}
-header h1{font-size:clamp(30px,4vw,46px)}
-header p{margin:8px 0 0;color:var(--soft);max-width:62ch;font-size:17px}
-.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px;margin-top:22px}
-.tema{all:unset;cursor:pointer;display:block;border-radius:14px;background:var(--card);border:2px solid var(--line);padding:8px;transition:border-color .15s,transform .15s}
-.tema:hover{transform:translateY(-2px)}
-.tema:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.tema[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-.tema b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;margin:8px 4px 0}
-.tema span{display:block;font-size:13px;color:var(--soft);margin:0 4px 2px}
-.frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#ddd}
-.frame>.sl{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
-.mesa{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;margin-top:8px}
-.big{border-radius:14px;box-shadow:0 10px 30px rgba(20,24,40,.16)}
-.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.estilos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px;max-width:760px}
-.grp{margin:18px 0 0;font-weight:700;font-size:14px;color:var(--soft)}
-.est{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:10px 14px;min-height:44px}
-.est b{display:block;font:600 17px Fredoka,sans-serif}
-.est span{display:block;font-size:13px;color:var(--soft);line-height:1.3}
-.est[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-.est:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-fieldset{border:0;padding:0;margin:16px 0 0}
-legend{font-weight:700;font-size:14px;padding:0;margin-bottom:6px}
-fieldset input{margin-top:8px}
+html{scroll-padding-top:92px;scrollbar-color:#B9C4D9 transparent}
+body{margin:0;color:var(--tinta);font:16px/1.55 'Nunito Sans',Arial,sans-serif;overflow-x:clip;caret-color:var(--acc);
+  background:var(--papel);
+  background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);
+  background-size:24px 24px}
+::selection{background:var(--acc);color:var(--acc-ink)}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.th{all:unset;cursor:pointer;display:block}
-.th .frame{border:2px solid var(--line)}
-.th[aria-current=true] .frame{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-.th:focus-visible .frame{outline:3px solid var(--acc);outline-offset:2px}
-.th small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.panel h2{font-size:24px}
-.panel h3{font-size:17px;margin:22px 0 8px}
-label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
-input{width:100%;font:16px 'Nunito Sans',Arial,sans-serif;padding:10px 12px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-input:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:6px}
+
+/* ---------- Cabecera con los pasos ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,248,252,.94);border-bottom:1px solid var(--borde);backdrop-filter:saturate(1.2) blur(6px)}
+.top .in{max-width:1400px;margin:0 auto;padding:10px max(3vw,16px);display:flex;align-items:center;gap:24px}
+.marca{display:flex;align-items:center;gap:8px;text-decoration:none;font:600 26px var(--disp);letter-spacing:-.01em}
+.marca svg{width:38px;height:38px}
+.pasos{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;counter-reset:p}
+.pasos a{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:6px 12px 6px 6px;border-radius:999px;color:var(--suave)}
+.pasos a:hover{background:var(--hoja);color:var(--tinta)}
+.sello{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #A9B5CC;font:600 15px var(--disp);color:var(--suave);flex:none;background:var(--hoja);transition:background .25s,border-color .25s,color .25s}
+.sello svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:none}
+.hecho .sello{background:var(--acc);border:2px solid var(--acc);color:var(--acc-ink);transform:rotate(-8deg)}
+.hecho .sello b{display:none}.hecho .sello svg{display:block}
+.pasos .hecho a{color:var(--tinta)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;border-radius:999px;background:var(--acc);color:var(--acc-ink);font:600 17px var(--disp);padding:0 22px;min-height:46px;box-shadow:0 1px 0 rgba(27,35,64,.25),0 4px 12px rgba(27,35,64,.16);transition:transform .15s,box-shadow .15s,background .25s}
+.boton:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(27,35,64,.25),0 8px 18px rgba(27,35,64,.2)}
+.boton:active{transform:translateY(1px)}
+.boton[disabled]{cursor:progress;opacity:.7;transform:none}
+.boton.xl{width:100%;min-height:58px;font-size:20px}
+
+/* ---------- Hoja del horario ---------- */
+main{max-width:1400px;margin:0 auto;padding:28px max(3vw,16px) 40px}
+.hoja{position:relative;background:var(--hoja);border:1px solid var(--borde);border-radius:var(--r);box-shadow:var(--sombra);padding:28px clamp(18px,2.4vw,36px) 30px}
+.cinta{position:absolute;width:96px;height:28px;background:var(--cinta);box-shadow:0 1px 2px rgba(27,35,64,.12);pointer-events:none}
+.hoja>.cinta.i{left:-18px;top:14px;transform:rotate(-34deg)}
+.hoja>.cinta.d{right:-18px;top:14px;transform:rotate(34deg)}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.cab h1{font-size:clamp(28px,3vw,40px);display:flex;align-items:center;gap:12px}
+.cab p{margin:6px 0 0;color:var(--suave);max-width:62ch}
+.horario{display:grid;grid-template-columns:84px repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+.dia,.hora{font:600 15px var(--disp);color:var(--suave)}
+.dia{text-align:center;padding-bottom:2px;border-bottom:2px solid var(--linea)}
+.hora{display:flex;align-items:center;justify-content:flex-end;padding-right:6px;text-align:right;line-height:1.15}
+.mat{position:relative;display:block;text-align:left;border:0;cursor:pointer;background:var(--c);color:var(--ci,#fff);border-radius:10px;padding:12px 14px;min-height:96px;overflow:visible;
+  transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s;box-shadow:0 1px 2px rgba(27,35,64,.12)}
+.mat b{display:block;font:600 clamp(17px,1.45vw,21px)/1.1 var(--disp);max-width:70%}
+.mat span{display:block;font-size:13.5px;font-weight:600;opacity:.92;margin-top:4px;max-width:66%;line-height:1.25}
+.mat .st{position:absolute;right:6px;bottom:4px;width:66px;height:66px;transform:rotate(-8deg);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.mat .st svg{width:100%;height:100%;display:block}
+.mat:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(27,35,64,.14),0 10px 20px rgba(27,35,64,.14)}
+.mat:hover .st{transform:rotate(-2deg) scale(1.06)}
+.mat::before{content:"";position:absolute;left:50%;top:-12px;width:70px;height:24px;background:var(--cinta);box-shadow:0 1px 2px rgba(27,35,64,.15);transform:translateX(-50%) rotate(-4deg) scale(.4);opacity:0;transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .2s;z-index:2}
+.mat[aria-pressed=true]{transform:translateY(-4px) rotate(-1.2deg);box-shadow:0 0 0 3px var(--hoja),0 0 0 6px var(--tinta),0 12px 24px rgba(27,35,64,.2)}
+.mat[aria-pressed=true]::before{opacity:1;transform:translateX(-50%) rotate(-4deg) scale(1)}
+.taller{grid-column:2/-1;display:flex;align-items:center;gap:18px;min-height:84px}
+.mat .tx{flex:none;max-width:none;margin:0;opacity:1}
+.mat .tx b,.mat .tx span{max-width:none}
+.mat .desfile{display:flex;gap:2px;margin:0 0 0 auto;max-width:none;opacity:1;flex-wrap:nowrap;overflow:hidden}
+.desfile i{display:block;width:54px;height:54px;flex:none}
+.desfile i:nth-child(odd){transform:rotate(-7deg)}.desfile i:nth-child(even){transform:rotate(6deg) translateY(3px)}
+.desfile svg{width:100%;height:100%;display:block}
+
+/* ---------- Mesa: vista previa y panel ---------- */
+.mesa{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:28px;align-items:start;margin-top:28px}
+.vista{position:sticky;top:84px}
+.vcab{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.vcab h2{font-size:clamp(22px,2vw,28px)}
+.vcab p{margin:0;color:var(--suave);font-size:15px}
+.frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#E6EAF2}
+.frame>.sl{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.big{border-radius:12px;box-shadow:0 0 0 1px rgba(27,35,64,.1),0 18px 40px rgba(27,35,64,.18)}
+.nav{display:flex;align-items:center;gap:12px;margin-top:12px}
+.flecha{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--borde);background:var(--hoja);cursor:pointer}
+.flecha:hover{border-color:var(--tinta)}
+.flecha[disabled]{opacity:.4;cursor:default;border-color:var(--borde)}
+#donde{font-weight:700;font-variant-numeric:tabular-nums}
+.thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:148px;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin-top:10px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.th{border:0;background:none;padding:0;cursor:pointer;text-align:left;scroll-snap-align:start}
+.th .frame{border-radius:6px;box-shadow:0 0 0 1px rgba(27,35,64,.14)}
+.th[aria-current=true] .frame{box-shadow:0 0 0 3px var(--acc)}
+.th small{display:block;font-size:13px;font-weight:600;color:var(--suave);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th[aria-current=true] small{color:var(--tinta)}
+.stk{margin-top:18px;padding-top:16px;border-top:2px dashed var(--borde)}
+.stk h3{font-size:18px}
+.stk p{margin:2px 0 0;color:var(--suave);font-size:14.5px}
+.stks{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}
+.stks div{width:56px;height:56px}
+.stks svg{width:100%;height:100%;display:block}
+
+.panel{background:var(--hoja);border:1px solid var(--borde);border-radius:var(--r);box-shadow:var(--sombra);padding:26px 26px 22px}
+.panel section+section{margin-top:28px;padding-top:24px;border-top:2px dashed var(--borde)}
+.panel h2{font-size:24px;display:flex;align-items:center;gap:10px}
+.ayuda{margin:6px 0 0;color:var(--suave);font-size:14.5px}
+.matriz{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;align-items:center}
+.matriz .ce{font:600 14px var(--disp);color:var(--suave);text-align:center;line-height:1.15}
+.matriz .fi{font:600 13.5px var(--disp);color:var(--suave);line-height:1.15}
+.matriz .ce.on,.matriz .fi.on{color:var(--tinta)}
+.var{border:0;background:none;padding:0;cursor:pointer;border-radius:7px;display:block}
+.var .frame{border-radius:6px;box-shadow:0 0 0 1px rgba(27,35,64,.14);transition:box-shadow .2s}
+.var:hover .frame{box-shadow:0 0 0 2px var(--suave)}
+.var[aria-pressed=true] .frame{box-shadow:0 0 0 3px var(--acc),0 6px 14px rgba(27,35,64,.18)}
+.elegido{margin:12px 0 0;font-size:15px}
+.elegido b{font-weight:800}
+.grupo{margin:16px 0 0;font:600 16px var(--disp)}
+label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 5px}
+input{width:100%;font:16px 'Nunito Sans',Arial,sans-serif;color:var(--tinta);padding:10px 12px;min-height:46px;border-radius:10px;border:1.5px solid #C3CDE0;background:#FBFCFE}
+input::placeholder{color:#6B7591}
+input:hover{border-color:#9AA7C2}
+input:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--acc);border-radius:10px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:18px;border-radius:12px;background:var(--acc);color:#fff;font:600 18px Fredoka,sans-serif}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.btn[disabled]{opacity:.6;cursor:progress}
-.link{all:unset;cursor:pointer;color:var(--soft);font-size:14px;text-decoration:underline;margin-top:10px;display:inline-block;min-height:24px}
-.link:focus-visible{outline:2px solid var(--acc)}
-#estado{min-height:22px;font-size:14px;margin:10px 0 0;color:var(--soft)}
-.ficha{margin:6px 0 0;padding:0;list-style:none;font-size:15px}
-.ficha li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-.ficha li span:first-child{color:var(--soft)}
-.ficha li span:last-child{text-align:right;font-weight:600}
-.stks{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.stks div{width:64px;height:64px;background:var(--bg);border-radius:12px;padding:4px}
-.stks svg{width:100%;height:100%}
-.tip{font-size:14px;color:var(--soft);margin:14px 0 0}
-footer{color:var(--soft);font-size:14px}
-@media(max-width:980px){.mesa{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.temas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.est span{display:none}.row2{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.tema{transition:none}.tema:hover{transform:none}}
+.partes{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;margin-top:8px}
+.partes span{font:600 15px var(--disp);color:var(--suave);width:22px;text-align:center}
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend{font-weight:700;font-size:14.5px;padding:0}
+.legend-ayuda{display:block;font-weight:400;color:var(--suave);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
+.vs em{font:600 15px var(--disp);font-style:normal;color:var(--suave)}
+.bajar-zona{margin-top:24px}
+.bajar-zona p{margin:8px 0 0;text-align:center;color:var(--suave);font-size:14px}
+#estado{min-height:22px;font-weight:700;color:var(--tinta)}
+#estado:empty{display:none}
+.link{border:0;background:none;cursor:pointer;color:var(--suave);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:6px 0;display:block;margin:6px auto 0}
+.link:hover{color:var(--tinta)}
+footer{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px) 36px;color:var(--suave);font-size:14px}
+
+@media(max-width:1180px){.mesa{grid-template-columns:minmax(0,1fr) 380px}}
+@media(max-width:980px){
+  .mesa{grid-template-columns:minmax(0,1fr)}
+  .vista{position:static}
+  .pasos .pl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pasos a{padding:4px}
+}
+@media(max-width:700px){
+  .top .in{gap:10px}
+  .marca{font-size:21px}.marca svg{width:30px;height:30px}
+  .boton.mini span{display:none}.boton.mini{padding:0 14px}
+  .horario{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dia,.hora,.esq{display:none}
+  .taller{grid-column:1/-1}
+  .mat .st{width:50px;height:50px}
+  .mat b{max-width:78%}
+  .desfile{display:none}
+  .hoja{padding:22px 16px}
+  .panel{padding:20px 16px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .matriz{grid-template-columns:52px repeat(3,minmax(0,1fr));gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}.mat[aria-pressed=true]{transform:none}}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-<h1>ExpoKit</h1>
-<p>Plantillas de exposición para secundaria. Elige un tema, un estilo y un diseño, escribe tus datos y descarga una presentación de 9 diapositivas lista para PowerPoint, Google Slides o Canva. ¿Solo quieres stickers? Elige «Biblioteca de stickers».</p>
-<p class="grp">Estilo</p>
-<div class="estilos" id="estilos" role="group" aria-label="Estilo"></div>
-<p class="grp">Diseño</p>
-<div class="estilos" id="disenos" role="group" aria-label="Diseño"></div>
-<div class="temas" id="temas" role="group" aria-label="Temas"></div>
+<header class="top"><div class="in">
+  <a class="marca" href="#materia" id="marca" aria-label="ExpoKit, ir al inicio"></a>
+  <ol class="pasos" aria-label="Pasos">
+    <li data-p="materia"><a href="#materia"><span class="sello" aria-hidden="true"><b>1</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="pl">Materia</span></a></li>
+    <li data-p="look"><a href="#look"><span class="sello" aria-hidden="true"><b>2</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="pl">Cómo se ve</span></a></li>
+    <li data-p="datos"><a href="#datos"><span class="sello" aria-hidden="true"><b>3</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="pl">Tus datos</span></a></li>
+  </ol>
+  <button class="boton mini" type="submit" form="form" id="bajar2" aria-label="Descargar .pptx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>Descargar .pptx</span></button>
 </div></header>
 
-<main class="band"><div class="wrap mesa">
-<section aria-label="Vista previa">
-<div class="frame big" id="big"></div>
-<div class="thumbs" id="thumbs"></div>
+<main>
+<section class="hoja" id="materia" aria-labelledby="h-materia">
+  <i class="cinta i" aria-hidden="true"></i><i class="cinta d" aria-hidden="true"></i>
+  <div class="cab" data-p="materia">
+    <div>
+      <h1 id="h-materia"><span class="sello" aria-hidden="true"><b>1</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>¿De qué materia es tu exposición?</h1>
+      <p>Toca tu materia en el horario. Luego eliges cómo se ve, escribes tus datos y descargas 9 diapositivas listas para PowerPoint, Google Slides o Canva.</p>
+    </div>
+  </div>
+  <div class="horario" id="horario" role="group" aria-label="Materias"></div>
 </section>
 
-<aside class="panel">
-<h2 id="pTitulo">Personaliza</h2>
-<form id="form" autocomplete="off">
-<label for="f-titulo">Título de la exposición</label><input id="f-titulo" name="titulo" maxlength="80">
-<label for="f-subtitulo">Subtítulo</label><input id="f-subtitulo" name="subtitulo" maxlength="110">
-<div class="row2">
-<div><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" maxlength="60" placeholder="Nombre y apellido"></div>
-<div><label for="f-curso">Curso</label><input id="f-curso" name="curso" maxlength="40" placeholder="3.º B"></div>
-</div>
-<div class="row2">
-<div><label for="f-colegio">Colegio</label><input id="f-colegio" name="colegio" maxlength="60"></div>
-<div><label for="f-fecha">Fecha</label><input id="f-fecha" name="fecha" maxlength="30" placeholder="Mayo 2026"></div>
-</div>
-<fieldset class="solo-tema">
-<legend>Índice: las 4 partes de tu exposición</legend>
-<label class="sr" for="f-idx0">Parte 1</label><input id="f-idx0" name="idx0" maxlength="40" aria-label="Parte 1">
-<label class="sr" for="f-idx1">Parte 2</label><input id="f-idx1" name="idx1" maxlength="40" aria-label="Parte 2">
-<label class="sr" for="f-idx2">Parte 3</label><input id="f-idx2" name="idx2" maxlength="40" aria-label="Parte 3">
-<label class="sr" for="f-idx3">Parte 4</label><input id="f-idx3" name="idx3" maxlength="40" aria-label="Parte 4">
-</fieldset>
-<fieldset class="solo-tema">
-<legend>Comparación: qué dos cosas comparas</legend>
-<div class="row2">
-<div><label class="sr" for="f-cmp0">Columna izquierda</label><input id="f-cmp0" name="cmp0" maxlength="28"></div>
-<div><label class="sr" for="f-cmp1">Columna derecha</label><input id="f-cmp1" name="cmp1" maxlength="28"></div>
-</div>
-</fieldset>
-<button class="btn" id="bajar" type="submit">Descargar .pptx</button>
-<p id="estado" role="status" aria-live="polite"></p>
-<button class="link" id="reset" type="button">Volver a los textos de ejemplo</button>
-</form>
+<div class="mesa">
+  <section class="vista" aria-labelledby="vTitulo">
+    <div class="vcab">
+      <h2 id="vTitulo">Así queda</h2>
+      <p>Lo que ves es lo que descargas, con tus datos.</p>
+    </div>
+    <div class="frame big" id="big" role="img"></div>
+    <div class="nav">
+      <button class="flecha" type="button" id="prev" aria-label="Diapositiva anterior"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+      <button class="flecha" type="button" id="next" aria-label="Diapositiva siguiente"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+      <span id="donde" aria-live="polite"></span>
+    </div>
+    <div class="thumbs" id="thumbs" aria-label="Todas las diapositivas"></div>
+    <div class="stk">
+      <h3 id="stkTitulo">Stickers de este tema</h3>
+      <p>Vienen todos juntos en la última diapositiva. Cada uno es una imagen aparte que puedes mover, girar o borrar.</p>
+      <div class="stks" id="stks"></div>
+    </div>
+  </section>
 
-<h3>Este tema</h3>
-<ul class="ficha" id="ficha"></ul>
-<div class="stks" id="stks"></div>
-<p class="tip">Cada sticker es una imagen aparte: en PowerPoint o Google Slides puedes moverlo, girarlo o borrarlo. Los textos de ejemplo te guían sobre qué escribir.</p>
-</aside>
-</div></main>
+  <aside class="panel">
+    <section id="look" aria-labelledby="h-look" data-p="look">
+      <h2 id="h-look"><span class="sello" aria-hidden="true"><b>2</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Elige cómo se ve</h2>
+      <p class="ayuda">Las columnas son el estilo y las filas, el diseño. Toca la portada que más te guste.</p>
+      <div class="matriz" id="matriz" role="group" aria-label="Estilo y diseño"></div>
+      <p class="elegido" id="elegido"></p>
+    </section>
 
-<footer class="band"><div class="wrap">ExpoKit · Fuentes: Georgia, Trebuchet MS, Verdana, Arial y Courier New, que vienen en Windows, Mac y Google Slides. Stickers originales en SVG.</div></footer>
+    <section id="datos" aria-labelledby="h-datos" data-p="datos">
+      <h2 id="h-datos"><span class="sello" aria-hidden="true"><b>3</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Escribe tus datos</h2>
+      <p class="ayuda">La vista previa cambia mientras escribes. Lo que dejes vacío queda con el texto de ejemplo.</p>
+      <form id="form" autocomplete="off">
+        <p class="grupo">Portada</p>
+        <label for="f-titulo">Título de la exposición</label><input id="f-titulo" name="titulo" maxlength="80">
+        <label for="f-subtitulo">Subtítulo</label><input id="f-subtitulo" name="subtitulo" maxlength="110">
+        <div class="row2">
+          <div><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" maxlength="60" placeholder="Nombre y apellido"></div>
+          <div><label for="f-curso">Curso</label><input id="f-curso" name="curso" maxlength="40" placeholder="3.º B"></div>
+        </div>
+        <div class="row2">
+          <div><label for="f-colegio">Colegio</label><input id="f-colegio" name="colegio" maxlength="60" placeholder="Nombre del colegio"></div>
+          <div><label for="f-fecha">Fecha</label><input id="f-fecha" name="fecha" maxlength="30" placeholder="Mayo 2026"></div>
+        </div>
+        <fieldset class="solo-tema">
+          <legend>Índice <span class="legend-ayuda">Las 4 partes de tu exposición, en orden.</span></legend>
+          <div class="partes">
+            <span aria-hidden="true">1</span><input id="f-idx0" name="idx0" maxlength="40" aria-label="Parte 1">
+            <span aria-hidden="true">2</span><input id="f-idx1" name="idx1" maxlength="40" aria-label="Parte 2">
+            <span aria-hidden="true">3</span><input id="f-idx2" name="idx2" maxlength="40" aria-label="Parte 3">
+            <span aria-hidden="true">4</span><input id="f-idx3" name="idx3" maxlength="40" aria-label="Parte 4">
+          </div>
+        </fieldset>
+        <fieldset class="solo-tema">
+          <legend>Comparación <span class="legend-ayuda">Las dos cosas que comparas.</span></legend>
+          <div class="vs">
+            <input id="f-cmp0" name="cmp0" maxlength="28" aria-label="Columna izquierda">
+            <em aria-hidden="true">vs.</em>
+            <input id="f-cmp1" name="cmp1" maxlength="28" aria-label="Columna derecha">
+          </div>
+        </fieldset>
+        <div class="bajar-zona">
+          <button class="boton xl" id="bajar" type="submit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Descargar .pptx</button>
+          <p id="estado" role="status" aria-live="polite"></p>
+          <p id="resumen"></p>
+          <button class="link" id="reset" type="button">Volver a los textos de ejemplo</button>
+        </div>
+      </form>
+    </section>
+  </aside>
+</div>
+</main>
+
+<footer>ExpoKit usa solo Georgia, Trebuchet MS, Verdana, Arial y Courier New, que vienen en Windows, Mac y Google Slides, así que tu exposición se ve igual en cualquier computadora. Stickers originales en SVG.</footer>
 
 <script src="kit.js"></script>
 <script src="app.js" defer></script>
